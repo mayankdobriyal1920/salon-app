@@ -30,6 +30,7 @@ export default function Signup({
     initialValues ?? { fullName: "", phone: "", email: "" },
   );
   const [errors, setErrors] = useState({});
+  const [apiError, setApiError] = useState("");
   const [status, setStatus] = useState("idle"); // idle | sending | sent | failed
   const busy = status === "sending";
   async function submit(e) {
@@ -58,10 +59,14 @@ export default function Signup({
       return;
     }
     setStatus("sending");
+    setApiError("");
     try {
       const res = await api.post("/auth/customer-register", data);
       setStatus("sent");
-    } catch {
+    } catch (err) {
+      // Extract error message from API response
+      const message = err.message || "Failed to create account. Please try again.";
+      setApiError(message);
       setStatus("failed");
       return;
     }
@@ -136,9 +141,7 @@ export default function Signup({
                   </div>
                 ))}
                 <div role="alert" className="su-error">
-                  {status === "failed"
-                    ? "We couldn’t create the account. Please try again."
-                    : ""}
+                  {status === "failed" && apiError ? apiError : ""}
                 </div>
                 <button type="submit" className="su-primary" disabled={busy}>
                   {busy ? (

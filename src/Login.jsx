@@ -23,6 +23,7 @@ export default function Login({
   const field = useRef(null);
   const [email, setEmail] = useState(initialEmail);
   const [status, setStatus] = useState("idle"); // idle | sending | sent | failed
+  const [apiError, setApiError] = useState("");
   const busy = status === "sending";
 
   async function submit(event) {
@@ -38,11 +39,15 @@ export default function Login({
       return;
     }
     setStatus("sending");
+    setApiError("");
     try {
       // Request OTP from backend
       await api.post("/auth/login", { email: address });
       setStatus("sent");
     } catch (err) {
+      // Extract error message from API response
+      const message = err.message || "Failed to send login code. Please try again.";
+      setApiError(message);
       setStatus("failed");
       return;
     }
@@ -113,8 +118,8 @@ export default function Login({
               <div role="alert" id="sd-error">
                 {status === "invalid"
                   ? "Enter a valid email address."
-                  : status === "failed"
-                    ? "We couldn’t send the code. Please try again."
+                  : status === "failed" && apiError
+                    ? apiError
                     : ""}
               </div>
               <button className="sd-primary" disabled={busy}>
