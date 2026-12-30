@@ -141,7 +141,7 @@ export default function DateTime({
         <div className="tm-brand">
           <img src={logo} alt="SalonStudio" />
           <span>
-            Salon<b>Desk</b>
+            Salon<b>Studio</b>
           </span>
         </div>
       </header>

@@ -213,7 +213,7 @@ export default function Explore({
           <div className="ex-brand">
             <img src={logo} alt="SalonStudio" />
             <span>
-              Salon<b>Desk</b>
+              Salon<b>Studio</b>
             </span>
           </div>
           <button className="ex-location" onClick={onChangeLocation}>

@@ -56,7 +56,7 @@ export default function Login({
           <div className="sd-brand">
             <img src={logo} alt="" />
             <span>
-              Salon<b>Desk</b>
+              Salon<b>Studio</b>
             </span>
           </div>
           <h1 id="sd-title">Welcome back</h1>

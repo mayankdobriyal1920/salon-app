@@ -123,7 +123,7 @@ export default function ReviewBooking({
         <div className="rv-brand">
           <img src={logo} alt="SalonStudio" />
           <span>
-            Salon<b>Desk</b>
+            Salon<b>Studio</b>
           </span>
         </div>
       </header>

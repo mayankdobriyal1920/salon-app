@@ -76,7 +76,7 @@ export default function SalonDetails({
       <header className="dt-header">
         <div className="dt-brand">
           <img src={logo} alt="" />
-          Salon<b>Desk</b>
+          Salon<b>Studio</b>
         </div>
         <button onClick={onBack}>
           <ArrowLeft size={18} />

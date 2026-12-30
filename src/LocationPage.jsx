@@ -177,7 +177,7 @@ export default function LocationPage({
             <div className="loc-brand">
               <img src={logo} alt="" />
               <span>
-                Salon<b>Desk</b>
+                Salon<b>Studio</b>
               </span>
             </div>
           </header>

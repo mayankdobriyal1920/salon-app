@@ -74,7 +74,7 @@ export default function Signup({
           <div className="su-brand">
             <img src={logo} alt="" />
             <span>
-              Salon<b>Desk</b>
+              Salon<b>Studio</b>
             </span>
           </div>
           <h1 id="su-title">Create your account</h1>

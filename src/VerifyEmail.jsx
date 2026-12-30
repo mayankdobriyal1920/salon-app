@@ -91,7 +91,7 @@ export default function VerifyEmail({
           <div className="otp-brand">
             <img src={logo} alt="" />
             <span>
-              Salon<b>Desk</b>
+              Salon<b>Studio</b>
             </span>
           </div>
           {state === "done" ? (
