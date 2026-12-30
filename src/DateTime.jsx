@@ -139,7 +139,7 @@ export default function DateTime({
         </button>
         <h1>Date & time</h1>
         <div className="tm-brand">
-          <img src={logo} alt="SalonDesk" />
+          <img src={logo} alt="SalonStudio" />
           <span>
             Salon<b>Desk</b>
           </span>

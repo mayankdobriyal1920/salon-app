@@ -1,12 +1,12 @@
 # SalonApp — Master Product Specification (v1)
 
 **Status:** Draft for implementation · **Last updated:** 2026-12-30
-**Product name:** SalonApp (customer-facing companion to SalonDesk / SalonStudio)
+**Product name:** SalonApp (customer-facing companion to SalonStudio / SalonStudio)
 **Repository:** `https://github.com/mayankdobriyal1920/salon-app.git`
 **Web URL:** `https://app.salonstudio.space`
 **API base:** `https://api.salonstudio.space/api/v1`
 **Platform:** React Native (Expo) → iOS, Android, and Web (Vercel static export)
-**Database:** Same PostgreSQL instance as the SalonDesk backend (`salons`, `app_users`, `appointments`, `appointment_services`, `services`, `staff`, `resources`)
+**Database:** Same PostgreSQL instance as the SalonStudio backend (`salons`, `app_users`, `appointments`, `appointment_services`, `services`, `staff`, `resources`)
 
 ---
 
@@ -29,7 +29,7 @@ Give a walk-in/nearby customer the fastest possible path to book a salon appoint
 - Staff selection, chair/resource selection (backend assigns or salon default; may be added in v2).
 - Cancellation/reschedule UI (v1 shows status; backend-managed cancellation is visible but not initiated in-app — see §9 open decisions).
 - Multi-salon chaining in a single booking, cart across salons, or saved favourites.
-- Owner/staff management features (those remain in the SalonDesk web admin).
+- Owner/staff management features (those remain in the SalonStudio web admin).
 
 ### 1.3 Non-negotiable constraints
 
@@ -37,8 +37,8 @@ Give a walk-in/nearby customer the fastest possible path to book a salon appoint
 |-----------|--------|
 | **No manual login or signup button anywhere** | Explicit product decision: Google is the only identity provider. |
 | **Full name and Phone number are required even for Google login** | Google ID token does not reliably provide a verified phone; phone is the customer identity key in `app_users (salon_id, phone)`. |
-| **Same database, no parallel customer table** | Bookings must appear immediately in the SalonDesk admin calendar/list views. |
-| **UI matches SalonDesk visual language** | Same purple palette, radii, typography (Inter + Noto Sans Devanagari), spacing, status chips, card style. |
+| **Same database, no parallel customer table** | Bookings must appear immediately in the SalonStudio admin calendar/list views. |
+| **UI matches SalonStudio visual language** | Same purple palette, radii, typography (Inter + Noto Sans Devanagari), spacing, status chips, card style. |
 | **Readable fonts and full mobile fit** | Minimum 14 px body; no horizontal page overflow; tables/lists scroll where needed; modal for detail preview on small screens. |
 
 ---
@@ -47,7 +47,7 @@ Give a walk-in/nearby customer the fastest possible path to book a salon appoint
 
 ### 2.1 End user (customer)
 
-A customer is identified by **phone number**, consistent with SalonDesk's existing `app_users` table (`UNIQUE (salon_id, phone)`). A customer may visit multiple salons; each salon gets its own `app_users` row for the same phone.
+A customer is identified by **phone number**, consistent with SalonStudio's existing `app_users` table (`UNIQUE (salon_id, phone)`). A customer may visit multiple salons; each salon gets its own `app_users` row for the same phone.
 
 ### 2.2 Google login flow (single screen)
 
@@ -65,7 +65,7 @@ Behaviour:
 5. Backend verifies `googleIdToken` with Google's token endpoint (audience = configured `GOOGLE_CLIENT_ID`), upserts a customer identity in a new `customer_identities` table keyed by `(google_sub)` and maps to `app_users` per salon by phone, issues a **customer-scoped JWT** (`role = 'customer'`, `aud = 'salon-app'`, short expiry, refresh token or re-auth via Google).
 6. Client stores the token securely (`expo-secure-store` on native; `httpOnly` cookie or secure storage on web — see §7.2) and navigates to **Home (Nearby Salons)**.
 
-**Important:** The existing SalonDesk `requireAuth` + `authorize(...)` middleware protects staff/owner routes and must **never** accept a customer token. Customer routes live under `/api/v1/public/*` with a dedicated `requireCustomerAuth` middleware. No existing admin endpoint is opened to customers.
+**Important:** The existing SalonStudio `requireAuth` + `authorize(...)` middleware protects staff/owner routes and must **never** accept a customer token. Customer routes live under `/api/v1/public/*` with a dedicated `requireCustomerAuth` middleware. No existing admin endpoint is opened to customers.
 
 ### 2.3 Edge cases
 
@@ -87,7 +87,7 @@ Navigation: single bottom-tab stack after login (3 tabs max) — **Home**, **Boo
 
 ### 3.1 Screen 1 — Login (`/login`)
 
-- Brand header: SalonDesk/SalonStudio purple mark + "SalonApp" wordmark; short tagline "Book your next salon visit near you".
+- Brand header: SalonStudio/SalonStudio purple mark + "SalonApp" wordmark; short tagline "Book your next salon visit near you".
 - Two labelled required fields: **Full name**, **Phone number** (with `+91` prefix hint).
 - One primary Google button with the Google "G" mark: **"Continue with Google"**.
 - No "Sign up", no "Log in with email", no password field, no OTP link.
@@ -123,7 +123,7 @@ Navigation: single bottom-tab stack after login (3 tabs max) — **Home**, **Boo
 - Segmented tabs: **Upcoming / Current** and **History**.
 - **Current/Upcoming**: card(s) with salon name, date, time, services, duration, amount, status chip (`Confirmed`, `Waiting`), tap for detail modal with salon address & phone.
 - **History**: chronological list (newest first) with salon, date, services, amount, status chip (`Completed`, `Cancelled`, `No-Show`); grouped by month; pull-to-refresh; empty states.
-- On small screens, tapping a booking opens a **modal/bottom-sheet preview** (never an inline expanding panel that breaks layout), matching the responsive pattern used in SalonDesk admin pages.
+- On small screens, tapping a booking opens a **modal/bottom-sheet preview** (never an inline expanding panel that breaks layout), matching the responsive pattern used in SalonStudio admin pages.
 
 ### 3.5 Screen 5 — Profile (`/profile`) — minimal
 
@@ -132,7 +132,7 @@ Navigation: single bottom-tab stack after login (3 tabs max) — **Home**, **Boo
 
 ---
 
-## 4. Design System (matching SalonDesk)
+## 4. Design System (matching SalonStudio)
 
 Tokens copied from `salon/frontend/src/styles/_variables.scss` (canonical spec §2). Implement as a single `src/theme/tokens.ts` consumed by all components.
 

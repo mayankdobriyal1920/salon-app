@@ -211,7 +211,7 @@ export default function Explore({
       <header className="ex-top">
         <div className="ex-wrap ex-row">
           <div className="ex-brand">
-            <img src={logo} alt="SalonDesk" />
+            <img src={logo} alt="SalonStudio" />
             <span>
               Salon<b>Desk</b>
             </span>

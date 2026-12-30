@@ -1,7 +1,7 @@
 # SalonApp — Deployment Guide
 
 **Web:** `https://app.salonstudio.space` (Vercel, Expo web static export)
-**API:** `https://api.salonstudio.space/api/v1/public` (existing SalonDesk backend, same PostgreSQL)
+**API:** `https://api.salonstudio.space/api/v1/public` (existing SalonStudio backend, same PostgreSQL)
 **Native:** iOS / Android via EAS (optional rollout after web launch)
 
 ---
@@ -134,6 +134,6 @@ eas submit --platform android --latest
 - **Smoke tests post-deploy:**
   1. Login with valid Google + name + phone → lands on Home.
   2. Nearby salons show within 2 km with quick slots.
-  3. Select service + slot + Confirm → booking appears in SalonDesk admin `/appointments`.
+  3. Select service + slot + Confirm → booking appears in SalonStudio admin `/appointments`.
   4. Bookings tab shows the new booking under Current; older visits under History.
   5. Sign out → returns to Login; back button cannot reach Home.

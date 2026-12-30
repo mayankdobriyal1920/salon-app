@@ -1,6 +1,6 @@
 # SalonApp — UI / UX Specification
 
-Visual language is inherited from **SalonDesk admin** (`salon/frontend/src/styles/_variables.scss`). This document defines exact layout, components, spacing, states, and responsive behaviour so the mobile app feels like the same product.
+Visual language is inherited from **SalonStudio admin** (`salon/frontend/src/styles/_variables.scss`). This document defines exact layout, components, spacing, states, and responsive behaviour so the mobile app feels like the same product.
 
 ---
 
@@ -162,7 +162,7 @@ export const touchTarget = 44;
 
 ### 4.5 Profile — `/profile`
 - Avatar initials tile, full name, phone, "Sign out" secondary button.
-- App version + "Powered by SalonDesk" footer caption.
+- App version + "Powered by SalonStudio" footer caption.
 
 ---
 

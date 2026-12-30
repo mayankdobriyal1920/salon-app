@@ -43,7 +43,7 @@ Legend: `[ ]` not started · `[x]` done · **P0** launch blocker · **P1** must-
 - [ ] `TASK-116` Integration tests (real test DB): Google auth, phone normalization, PostGIS radius, slots, concurrency double-booking, idempotency, customer isolation, admin-token rejection, customer-token rejection on admin routes. *Refs: NFR-04.4, NFR-03.2–03.3, NFR-07.2*
 - [ ] `TASK-117` Deploy backend to `api.salonstudio.space` with migrations applied and health check green. *Refs: NFR-07.4*
 
-**Phase 1 Exit Gate:** All integration tests pass; `curl` smoke tests against `https://api.salonstudio.space/api/v1/public/...` succeed; existing SalonDesk admin regression suite still green.
+**Phase 1 Exit Gate:** All integration tests pass; `curl` smoke tests against `https://api.salonstudio.space/api/v1/public/...` succeed; existing SalonStudio admin regression suite still green.
 
 ---
 
@@ -97,7 +97,7 @@ Legend: `[ ]` not started · `[x]` done · **P0** launch blocker · **P1** must-
 - [ ] `TASK-504` Sticky `SummaryBar` (service count · duration · price · Continue). *Refs: §4.3*
 - [ ] `TASK-505` Confirmation bottom sheet / modal (phone) with full summary + "Confirm Booking"; X close icon, Escape/backdrop dismissal, scrollable body, fixed footer. *Refs: FR-05.1, NFR-01.6*
 - [ ] `TASK-506` `POST /appointments` with generated `Idempotency-Key`, double-tap guard, `409 SLOT_UNAVAILABLE` slot refresh + retry copy. *Refs: FR-05.2, FR-05.5, NFR-04.3*
-- [ ] `TASK-507` Success confirmation screen (booking ID, status, "View my bookings", "Back to salons"); verify booking appears in SalonDesk admin immediately. *Refs: FR-05.6, BR-07*
+- [ ] `TASK-507` Success confirmation screen (booking ID, status, "View my bookings", "Back to salons"); verify booking appears in SalonStudio admin immediately. *Refs: FR-05.6, BR-07*
 - [ ] `TASK-508` Booking screen responsive verification at 320–1440 px; no overlap between service names/durations/price; scrollable slot grid. *Refs: NFR-01*
 - [ ] `TASK-509` Booking unit + E2E tests: no service selected, no slot, conflict handling, duplicate-tap prevention, successful booking end-to-end. *Refs: NFR-07.2*
 
@@ -182,7 +182,7 @@ Phase 0 (repo/tooling/tokens)
 - [ ] PostGIS 2 km nearby salons with live availability
 - [ ] Service selection + conflict-free idempotent booking in same DB
 - [ ] Current + history bookings with modal preview on small screens
-- [ ] Tokens match SalonDesk admin; 14 px min body; 44 px touch targets; no overflow
+- [ ] Tokens match SalonStudio admin; 14 px min body; 44 px touch targets; no overflow
 - [ ] Integration + E2E tests green; tenant isolation verified
 - [ ] HTTPS/HSTS/CSP/CORS/rate limits/PII hygiene verified
 - [ ] Live at `https://app.salonstudio.space` with monitoring & alerts

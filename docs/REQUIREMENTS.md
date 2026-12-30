@@ -46,11 +46,11 @@ Requirement IDs are used in `TASKS.md` and `TESTING_CHECKLIST.md`.
 ### FR-05 — Create appointment (P0)
 - **FR-05.1** Confirmation UI (modal/bottom sheet on small screens) displays salon, services, date, start–end time, duration, total amount, customer name & phone.
 - **FR-05.2** "Confirm Booking" sends an idempotent `POST /appointments` with `Idempotency-Key`.
-- **FR-05.3** Created appointment uses the existing `app_users` row for `(salon_id, phone)` — creating one if needed — so it appears in the SalonDesk admin calendar and list immediately.
+- **FR-05.3** Created appointment uses the existing `app_users` row for `(salon_id, phone)` — creating one if needed — so it appears in the SalonStudio admin calendar and list immediately.
 - **FR-05.4** `appointment_services` snapshots each selected service name, price and quantity.
 - **FR-05.5** `409 SLOT_UNAVAILABLE` refreshes slots, closes/keeps confirm sheet appropriately, and shows a clear retry message.
 - **FR-05.6** Success shows confirmation with booking ID, status `Confirmed`, and actions "View my bookings" / "Back to salons".
-- **Acceptance:** A booking made in the app is visible in SalonDesk admin `/appointments` and `/appointments/list` for the same salon; double-tap does not create duplicates.
+- **Acceptance:** A booking made in the app is visible in SalonStudio admin `/appointments` and `/appointments/list` for the same salon; double-tap does not create duplicates.
 
 ### FR-06 — My bookings: current + history (P0)
 - **FR-06.1** Bookings tab has two sections/tabs: **Current / Upcoming** (`confirmed`, `waiting`) and **History** (`completed`, `cancelled`, `no-show`).
@@ -59,7 +59,7 @@ Requirement IDs are used in `TASKS.md` and `TESTING_CHECKLIST.md`.
 - **FR-06.4** History sorted newest first, grouped by month, with pull-to-refresh and empty state.
 - **FR-06.5** Tapping a booking opens a **modal / bottom-sheet preview** on small screens with full details (salon address, phone, services, notes, status). Never an inline expanding panel that breaks layout.
 - **FR-06.6** Bookings are strictly scoped to the logged-in customer identity (by phone), never another customer's data.
-- **Acceptance:** Customer sees exactly their own current and past appointments; status chips match SalonDesk colours and labels.
+- **Acceptance:** Customer sees exactly their own current and past appointments; status chips match SalonStudio colours and labels.
 
 ### FR-07 — Profile (P1)
 - **FR-07.1** Shows full name and phone from login.
@@ -90,7 +90,7 @@ Requirement IDs are used in `TASKS.md` and `TESTING_CHECKLIST.md`.
 
 ### NFR-03 — Security & Privacy (P0)
 - **NFR-03.1** Google ID token verified server-side using Google JWKS with `aud` and `iss` checks.
-- **NFR-03.2** Customer JWT carries `role='customer'`, `aud='salon-app'`; rejected by all SalonDesk admin middleware.
+- **NFR-03.2** Customer JWT carries `role='customer'`, `aud='salon-app'`; rejected by all SalonStudio admin middleware.
 - **NFR-03.3** Admin JWT rejected by all `/public/*` customer endpoints.
 - **NFR-03.4** CORS restricted to `https://app.salonstudio.space` (+ localhost dev).
 - **NFR-03.5** All traffic HTTPS; HSTS on both domains; `Cache-Control: no-store` on authenticated responses.
@@ -137,5 +137,5 @@ Requirement IDs are used in `TASKS.md` and `TESTING_CHECKLIST.md`.
 | BR-04 | Availability excludes `cancelled` and `no-show` appointments; includes `confirmed`, `waiting`, `completed`. |
 | BR-05 | Booking total = sum of selected service prices for the customer category × quantity, computed server-side (client total is display-only). |
 | BR-06 | A phone number maps to one `app_users` row per salon; Google identity maps to phone by `google_sub`. |
-| BR-07 | Appointments created here are indistinguishable from admin-created appointments in SalonDesk. |
+| BR-07 | Appointments created here are indistinguishable from admin-created appointments in SalonStudio. |
 | BR-08 | No payment is collected in v1; amount is recorded-only on the appointment. |

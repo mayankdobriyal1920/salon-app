@@ -77,16 +77,16 @@ function App() {
   useEffect(() => {
     document.title =
       !route || route === "#review"
-        ? "Review booking · SalonDesk"
+        ? "Review booking · SalonStudio"
         : route === "#time"
-          ? "Date & time · SalonDesk"
+          ? "Date & time · SalonStudio"
           : (salon?.name ||
               { "#login": "Log in", "#signup": "Sign up" }[route] ||
               (route === "#verify"
                 ? "Verify email"
                 : route === "#location"
                   ? "Choose location"
-                  : "Explore salons")) + " · SalonDesk";
+                  : "Explore salons")) + " · SalonStudio";
   }, [route]);
 
   const current = examples.find((s) => s.id === draft.salonId);

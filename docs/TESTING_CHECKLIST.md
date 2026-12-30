@@ -44,7 +44,7 @@ Maps directly to `REQUIREMENTS.md` (`FR-*`, `NFR-*`) and `TASKS.md`.
 
 - [ ] `FR-05.1` Confirm modal/sheet shows salon, services, date/time, duration, total, customer name & phone.
 - [ ] `FR-05.2` `Idempotency-Key` sent; double-tapping Confirm creates exactly one appointment.
-- [ ] `FR-05.3` Booking appears in SalonDesk admin `/appointments` and `/appointments/list` for that salon, under the same `app_users` phone row (no duplicate customer row).
+- [ ] `FR-05.3` Booking appears in SalonStudio admin `/appointments` and `/appointments/list` for that salon, under the same `app_users` phone row (no duplicate customer row).
 - [ ] `FR-05.4` `appointment_services` snapshots match selected services, prices, quantities.
 - [ ] `FR-05.5` `409 SLOT_UNAVAILABLE` refreshes slots and shows retry message without losing service selection.
 - [ ] `FR-05.6` Success shows booking ID, `Confirmed` status, and working "View my bookings" / "Back to salons" actions.
@@ -66,7 +66,7 @@ Maps directly to `REQUIREMENTS.md` (`FR-*`, `NFR-*`) and `TASKS.md`.
 - [ ] `NFR-01.3` Body ≥ 14 px, secondary ≥ 13 px; no squeezed tiny fonts, no overlapping service name / duration / price.
 - [ ] `NFR-01.4` All touch targets ≥ 44 × 44 px.
 - [ ] `NFR-01.6` Detail previews use modal/bottom sheet on phones.
-- [ ] `NFR-01.7` Tokens/colours/chips match SalonDesk admin.
+- [ ] `NFR-01.7` Tokens/colours/chips match SalonStudio admin.
 - [ ] `NFR-01.9` Devanagari names and addresses render without clipping or tofu.
 - [ ] `NFR-05.1–05.4` Screen-reader labels, focus order, Escape/backdrop dismissal, contrast ≥ 4.5:1 body, reduced motion respected.
 
@@ -92,6 +92,6 @@ Maps directly to `REQUIREMENTS.md` (`FR-*`, `NFR-*`) and `TASKS.md`.
 
 - [ ] `GET https://api.salonstudio.space/health` → 200
 - [ ] `https://app.salonstudio.space` loads with valid TLS and correct CSP
-- [ ] Google login → Nearby 2 km → select service + slot → Confirm → visible in SalonDesk admin
+- [ ] Google login → Nearby 2 km → select service + slot → Confirm → visible in SalonStudio admin
 - [ ] Bookings tab shows current + history; profile Sign out works
 - [ ] 48 h monitoring: no elevated 5xx, auth failure, or booking failure rate

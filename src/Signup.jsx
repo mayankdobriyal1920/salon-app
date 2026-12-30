@@ -25,13 +25,12 @@ const fields = [
 export default function Signup({
   initialValues,
   loginHref = "#login",
-  preview = false,
 }) {
   const [values, update] = useState(
     initialValues ?? { fullName: "", phone: "", email: "" },
   );
   const [errors, setErrors] = useState({});
-  const [status, setStatus] = useState("idle");
+  const [status, setStatus] = useState("idle"); // idle | sending | sent | failed
   const busy = status === "sending";
   async function submit(e) {
     e.preventDefault();
@@ -60,9 +59,7 @@ export default function Signup({
     }
     setStatus("sending");
     try {
-      const res = await api.post("/auth/register", data);
-      setToken(res.token);
-      setUser(res.user);
+      const res = await api.post("/auth/customer-register", data);
       setStatus("sent");
     } catch {
       setStatus("failed");
@@ -84,13 +81,9 @@ export default function Signup({
           {status === "sent" ? (
             <div className="su-result" role="status">
               <CheckCircle2 size={28} aria-hidden="true" />
-              <h2>
-                {preview ? "Ready for verification" : "Account created"}
-              </h2>
+              <h2>Account created</h2>
               <p>
-                {preview
-                  ? "Preview only. No code was sent to "
-                  : "Account created. A verification code was sent to "}
+                A verification code was sent to{" "}
                 <strong>{values.email.trim()}</strong>.
               </p>
               <button

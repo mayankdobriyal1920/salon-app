@@ -1,6 +1,6 @@
 # SalonApp — API Contract (`https://api.salonstudio.space`)
 
-This document defines the **new public/customer endpoints** to add to the existing SalonDesk backend (`salon/backend`) so the React Native app can operate on the **same database** without exposing staff/owner endpoints.
+This document defines the **new public/customer endpoints** to add to the existing SalonStudio backend (`salon/backend`) so the React Native app can operate on the **same database** without exposing staff/owner endpoints.
 
 **Base URL:** `https://api.salonstudio.space/api/v1/public`
 **Local dev:** `http://localhost:4000/api/v1/public` (configurable via `EXPO_PUBLIC_API_BASE_URL`)

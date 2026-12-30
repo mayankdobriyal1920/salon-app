@@ -1,4 +1,4 @@
-# SalonDesk Review and Confirm Booking
+# SalonStudio Review and Confirm Booking
 
 Run npm ci and npm run dev with Node 22.12 or later. Run npm run build for the Vite bundle.
 

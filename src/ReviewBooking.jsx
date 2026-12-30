@@ -121,7 +121,7 @@ export default function ReviewBooking({
         </button>
         <h1>{receipt ? "Booking details" : "Review booking"}</h1>
         <div className="rv-brand">
-          <img src={logo} alt="SalonDesk" />
+          <img src={logo} alt="SalonStudio" />
           <span>
             Salon<b>Desk</b>
           </span>

@@ -131,7 +131,7 @@ export default function Login({
             </form>
           )}
           <div className="sd-signup">
-            New to SalonDesk?{" "}
+            New to SalonStudio?{" "}
             <a className="sd-link" href={signupHref}>
               Sign up
             </a>
