@@ -4,6 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>SalonApp — Book your next salon visit near you</title>
+  <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/icon-32.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/icon-180.png" />
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     :root {
@@ -41,7 +45,13 @@
       box-shadow: 0 1px 2px rgba(24, 32, 51, 0.04), 0 4px 12px rgba(24, 32, 51, 0.05);
     }
     .brand { text-align: center; margin-bottom: 32px; }
-    .mark { font-size: 48px; color: var(--primary); margin-bottom: 8px; }
+    .logo {
+      width: 80px; height: 80px; border-radius: 20px;
+      background: var(--primary-soft);
+      display: inline-flex; align-items: center; justify-content: center;
+      margin-bottom: 16px;
+    }
+    .logo img { width: 100%; height: 100%; object-fit: contain; border-radius: 16px; }
     h1 { font-size: 28px; font-weight: 800; color: var(--foreground); margin-bottom: 8px; letter-spacing: -0.05em; }
     p.subtitle { font-size: 14px; color: var(--muted); text-align: center; margin-bottom: 24px; }
     .btn {
@@ -74,7 +84,9 @@
 <body>
   <div class="card">
     <div class="brand">
-      <div class="mark">✂</div>
+      <div class="logo">
+        <img src="/icon-192.png" alt="SalonApp logo" />
+      </div>
       <h1>SalonApp</h1>
       <p class="subtitle">Book your next salon visit near you</p>
     </div>
