@@ -45,8 +45,8 @@ export default function Signup({
     const issues = {};
     if (!/\p{L}/u.test(data.fullName))
       issues.fullName = "Enter your full name.";
-    if (!/^\+?\d{8,15}$/.test(data.phone))
-      issues.phone = "Enter a phone number with 8 to 15 digits.";
+    if (!/^\d{10}$/.test(data.phone))
+      issues.phone = "Enter a valid 10-digit mobile number.";
     if (
       !form.elements.email.validity.valid ||
       !/^\S+@[^@\s]+\.[^@\s]+$/.test(data.email)
@@ -119,13 +119,19 @@ export default function Signup({
                         autoComplete={auto}
                         autoCapitalize={name === "fullName" ? "words" : "none"}
                         required
+                        maxLength={name === "phone" ? 10 : undefined}
                         placeholder={hint}
                         value={values[name]}
                         readOnly={busy}
                         aria-invalid={!!errors[name]}
                         aria-describedby={"su-error-" + name}
                         onChange={(e) => {
-                          update({ ...values, [name]: e.target.value });
+                          let val = e.target.value;
+                          if (name === "phone") {
+                            // Only allow digits, max 10
+                            val = val.replace(/\D/g, "").slice(0, 10);
+                          }
+                          update({ ...values, [name]: val });
                           setErrors({ ...errors, [name]: "" });
                           setStatus("idle");
                         }}
