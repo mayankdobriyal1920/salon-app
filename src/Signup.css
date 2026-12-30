@@ -1,0 +1,304 @@
+.su-login {
+  --purple: #7800bd;
+  --ink: #21192a;
+  --muted: #706879;
+  font:
+    500 16px/1.55 Manrope,
+    sans-serif;
+  min-height: 100vh;
+  min-height: 100svh;
+  background: #f6f3f8;
+  color: var(--ink);
+  display: grid;
+  place-items: center;
+  padding: 36px;
+}
+.su-login,
+.su-login * {
+  box-sizing: border-box;
+}
+.su-panel {
+  display: grid;
+  grid-template-columns: 47% 53%;
+  width: min(100%, 1000px);
+  overflow: hidden;
+  border-radius: 32px;
+  background: white;
+  box-shadow: 0 20px 70px #36124612;
+}
+.su-portrait {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  object-fit: cover;
+  object-position: 52% center;
+  display: block;
+}
+.su-content {
+  padding: clamp(38px, 5vw, 76px);
+  min-width: 0;
+  align-self: center;
+}
+.su-brand,
+.su-field,
+.su-primary,
+.su-privacy,
+.su-signup {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.su-brand {
+  font-size: 23px;
+  font-weight: 800;
+  letter-spacing: -1px;
+  margin-bottom: 42px;
+}
+.su-brand img {
+  width: 39px;
+  height: 37px;
+  object-fit: contain;
+}
+.su-brand b {
+  color: var(--purple);
+  font-weight: 800;
+}
+.su-login h1,
+.su-login h2,
+.su-login p {
+  margin: 0;
+}
+.su-login h1 {
+  font-size: clamp(32px, 3.2vw, 42px);
+  letter-spacing: -0.05em;
+  line-height: 1.2;
+  font-weight: 800;
+  margin-bottom: 10px;
+}
+.su-login p,
+.su-signup {
+  font-size: 15px;
+  color: var(--muted);
+}
+.su-login form,
+.su-result {
+  margin-top: 32px;
+}
+.su-login label {
+  font-size: 14px;
+  font-weight: 700;
+  display: block;
+  margin-bottom: 8px;
+}
+.su-field {
+  padding: 0 16px;
+  border: 1px solid #ded8e5;
+  border-radius: 15px;
+  color: var(--muted);
+  transition:
+    box-shadow 0.2s,
+    border-color 0.2s;
+}
+.su-field:focus-within {
+  border-color: var(--purple);
+  box-shadow: 0 0 0 4px #7800bd10;
+  color: var(--purple);
+}
+.su-field:has([aria-invalid="true"]) {
+  border-color: #b32647;
+}
+.su-field input {
+  font: inherit;
+  color: var(--ink);
+  height: 54px;
+  background: transparent;
+  border: 0;
+  outline: none;
+  min-width: 0;
+  flex: 1;
+}
+.su-field input::placeholder {
+  color: #88818e;
+}
+#su-error:not(:empty) {
+  color: #ac2442;
+  margin-top: 7px;
+  font-size: 14px;
+}
+.su-login button,
+.su-login a {
+  font: inherit;
+  font-weight: 800;
+  cursor: pointer;
+  border: 0;
+  text-decoration: none;
+}
+.su-primary {
+  margin-top: 20px;
+  color: white;
+  background: var(--purple);
+  border-radius: 15px;
+  justify-content: center;
+  width: 100%;
+  min-height: 56px;
+  transition: background 0.2s;
+}
+.su-primary:hover {
+  background: #62009a;
+}
+.su-primary:disabled {
+  opacity: 0.7;
+  cursor: wait;
+}
+.su-login :is(button, a):focus-visible {
+  outline: 3px solid #b274dc;
+  outline-offset: 4px;
+}
+.su-signup {
+  justify-content: center;
+  gap: 5px;
+  margin-top: 20px;
+  flex-wrap: wrap;
+}
+.su-login .su-link {
+  background: none;
+  color: var(--purple);
+  padding: 10px 0;
+  display: inline-block;
+}
+.su-link:hover {
+  text-decoration: underline;
+}
+.su-privacy {
+  margin-top: 34px;
+  justify-content: center;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.su-result {
+  padding: 20px;
+  background: #f8f2fc;
+  border-radius: 16px;
+  color: var(--purple);
+  overflow-wrap: anywhere;
+}
+.su-result h2 {
+  font-size: 20px;
+  color: var(--ink);
+  margin: 6px 0;
+}
+.su-login .su-note {
+  font-size: 13px;
+  text-align: center;
+}
+@media (max-width: 760px) {
+  .su-login {
+    padding: 0;
+    background: white;
+    align-items: start;
+  }
+  .su-panel {
+    display: block;
+    border-radius: 0;
+    box-shadow: none;
+    max-width: 540px;
+  }
+  .su-portrait {
+    height: clamp(165px, 31svh, 310px);
+    border-radius: 0 0 30px 30px;
+    object-position: 50% 42%;
+  }
+  .su-content {
+    padding: 28px clamp(20px, 6vw, 36px)
+      calc(22px + env(safe-area-inset-bottom));
+  }
+  .su-brand {
+    margin-bottom: 24px;
+    font-size: 21px;
+  }
+  .su-brand img {
+    width: 34px;
+    height: 32px;
+  }
+  .su-login form {
+    margin-top: 24px;
+  }
+  .su-privacy {
+    margin-top: 22px;
+  }
+}
+@media (max-height: 670px) and (max-width: 760px) {
+  .su-portrait {
+    height: 145px;
+  }
+  .su-content {
+    padding-top: 18px;
+  }
+  .su-brand {
+    margin-bottom: 14px;
+  }
+}
+.su-content {
+  padding-block: 42px;
+}
+.su-brand {
+  margin-bottom: 22px;
+}
+.su-login h1 {
+  font-size: clamp(28px, 2.7vw, 36px);
+}
+.su-login form {
+  margin-top: 24px;
+}
+.su-group + .su-group {
+  margin-top: 15px;
+}
+.su-error:not(:empty) {
+  color: #ac2442;
+  margin-top: 6px;
+  font-size: 14px;
+}
+.su-signup {
+  margin-top: 12px;
+}
+.su-privacy {
+  margin-top: 10px;
+}
+.su-field svg {
+  flex-shrink: 0;
+}
+@media (max-width: 760px) {
+  .su-portrait {
+    height: clamp(120px, 21svh, 215px);
+    object-position: 50% 36%;
+  }
+  .su-content {
+    padding-block: 20px calc(20px + env(safe-area-inset-bottom));
+  }
+  .su-brand {
+    margin-bottom: 15px;
+  }
+  .su-login form {
+    margin-top: 18px;
+  }
+  .su-field input {
+    height: 49px;
+  }
+  .su-login label {
+    margin-bottom: 5px;
+  }
+  .su-login h1 {
+    margin-bottom: 5px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .su-primary:disabled svg {
+    animation: su-spin 1s linear infinite;
+  }
+  @keyframes su-spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+}

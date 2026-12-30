@@ -1,0 +1,251 @@
+.otp-page {
+  --purple: #7800bd;
+  --ink: #21192a;
+  --muted: #706879;
+  font:
+    500 16px/1.55 Manrope,
+    sans-serif;
+  min-height: 100vh;
+  min-height: 100svh;
+  background: #f6f3f8;
+  color: var(--ink);
+  display: grid;
+  place-items: center;
+  padding: 36px;
+}
+.otp-page,
+.otp-page * {
+  box-sizing: border-box;
+}
+.otp-panel {
+  display: grid;
+  grid-template-columns: 47% 53%;
+  width: min(100%, 1000px);
+  overflow: hidden;
+  border-radius: 32px;
+  background: white;
+  box-shadow: 0 20px 70px #36124612;
+}
+.otp-portrait {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  object-fit: cover;
+  object-position: 52% center;
+  display: block;
+}
+.otp-content {
+  padding: clamp(38px, 5vw, 76px);
+  min-width: 0;
+  align-self: center;
+}
+.otp-brand,
+.otp-field,
+.otp-primary,
+.otp-privacy,
+.otp-signup {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.otp-brand {
+  font-size: 23px;
+  font-weight: 800;
+  letter-spacing: -1px;
+  margin-bottom: 42px;
+}
+.otp-brand img {
+  width: 39px;
+  height: 37px;
+  object-fit: contain;
+}
+.otp-brand b {
+  color: var(--purple);
+  font-weight: 800;
+}
+.otp-page h1,
+.otp-page h2,
+.otp-page p {
+  margin: 0;
+}
+.otp-page h1 {
+  font-size: clamp(32px, 3.2vw, 42px);
+  letter-spacing: -0.05em;
+  line-height: 1.2;
+  font-weight: 800;
+  margin-bottom: 10px;
+}
+.otp-page p,
+.otp-signup {
+  font-size: 15px;
+  color: var(--muted);
+}
+.otp-content {
+  padding: clamp(28px, 4vw, 60px);
+}
+.otp-brand {
+  margin-bottom: 29px;
+}
+.otp-icon {
+  display: grid;
+  place-items: center;
+  width: 60px;
+  height: 60px;
+  background: #f5ebfd;
+  color: var(--purple);
+  border-radius: 20px;
+  margin-bottom: 20px;
+}
+.otp-page h1 {
+  font-size: clamp(28px, 3vw, 38px);
+}
+.otp-page button,
+.otp-address,
+.otp-resend {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+}
+.otp-page button {
+  font: inherit;
+  font-weight: 800;
+  font-size: 14px;
+  min-height: 44px;
+  color: var(--purple);
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+.otp-page button:focus-visible {
+  outline: 3px solid #b274dc;
+  outline-offset: 2px;
+}
+.otp-address {
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  font-size: 15px;
+  overflow-wrap: anywhere;
+}
+.otp-page form {
+  margin-top: 20px;
+}
+.otp-page label {
+  display: block;
+  margin-bottom: 9px;
+  font-weight: 700;
+  font-size: 14px;
+}
+.otp-boxes {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: clamp(5px, 1.8vw, 10px);
+  position: relative;
+}
+.otp-boxes span {
+  display: grid;
+  place-items: center;
+  color: var(--ink);
+  border: 1.5px solid #dcd5e3;
+  border-radius: 13px;
+  font-size: 24px;
+  font-weight: 800;
+  height: clamp(48px, 14vw, 63px);
+}
+.otp-boxes span:not(:empty) {
+  background: #fbf7fe;
+  border-color: #b886d7;
+}
+.otp-boxes:focus-within .active {
+  border-color: var(--purple);
+  box-shadow: 0 0 0 3px #7800bd17;
+}
+.otp-boxes:has([aria-invalid="true"]) span {
+  border-color: #bc3452;
+}
+.otp-boxes input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  width: 100%;
+  height: 100%;
+  font-size: 20px;
+  cursor: text;
+}
+#otp-feedback:not(:empty) {
+  margin-top: 8px;
+  color: #aa203d;
+  font-size: 14px;
+}
+.otp-page .otp-primary {
+  width: 100%;
+  min-height: 55px;
+  border-radius: 15px;
+  background: var(--purple);
+  color: white;
+  font-size: 16px;
+  margin-top: 22px;
+}
+.otp-page .otp-primary:hover:enabled {
+  background: #62009a;
+}
+.otp-page button:disabled {
+  cursor: default;
+  opacity: 0.66;
+}
+.otp-resend {
+  margin-top: 10px;
+  min-height: 48px;
+}
+.otp-resend p {
+  font-size: 14px;
+}
+.otp-resend strong {
+  color: var(--purple);
+  font-variant-numeric: tabular-nums;
+}
+#otp-hint {
+  text-align: center;
+  background: #f8f3fc;
+  padding: 10px;
+  font-size: 13px;
+  color: #69457b;
+  border-radius: 12px;
+  margin-top: 12px;
+}
+@media (max-width: 760px) {
+  .otp-page {
+    padding: 0;
+    background: white;
+    align-items: start;
+  }
+  .otp-panel {
+    display: block;
+    border-radius: 0;
+    box-shadow: none;
+    max-width: 540px;
+  }
+  .otp-portrait {
+    height: clamp(110px, 22svh, 230px);
+    border-radius: 0 0 30px 30px;
+    object-position: 50% 38%;
+  }
+  .otp-content {
+    padding: 22px clamp(18px, 6vw, 36px)
+      calc(20px + env(safe-area-inset-bottom));
+  }
+  .otp-brand {
+    font-size: 21px;
+    margin-bottom: 23px;
+  }
+  .otp-brand img {
+    width: 34px;
+    height: 32px;
+  }
+  .otp-page .otp-icon {
+    display: none;
+  }
+  .otp-page form {
+    margin-top: 14px;
+  }
+}

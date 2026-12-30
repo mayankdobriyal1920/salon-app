@@ -1,0 +1,241 @@
+.sd-login {
+  --purple: #7800bd;
+  --ink: #21192a;
+  --muted: #706879;
+  font:
+    500 16px/1.55 Manrope,
+    sans-serif;
+  min-height: 100vh;
+  min-height: 100svh;
+  background: #f6f3f8;
+  color: var(--ink);
+  display: grid;
+  place-items: center;
+  padding: 36px;
+}
+.sd-login,
+.sd-login * {
+  box-sizing: border-box;
+}
+.sd-panel {
+  display: grid;
+  grid-template-columns: 47% 53%;
+  width: min(100%, 1000px);
+  overflow: hidden;
+  border-radius: 32px;
+  background: white;
+  box-shadow: 0 20px 70px #36124612;
+}
+.sd-portrait {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  object-fit: cover;
+  object-position: 52% center;
+  display: block;
+}
+.sd-content {
+  padding: clamp(38px, 5vw, 76px);
+  min-width: 0;
+  align-self: center;
+}
+.sd-brand,
+.sd-field,
+.sd-primary,
+.sd-privacy,
+.sd-signup {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.sd-brand {
+  font-size: 23px;
+  font-weight: 800;
+  letter-spacing: -1px;
+  margin-bottom: 42px;
+}
+.sd-brand img {
+  width: 39px;
+  height: 37px;
+  object-fit: contain;
+}
+.sd-brand b {
+  color: var(--purple);
+  font-weight: 800;
+}
+.sd-login h1,
+.sd-login h2,
+.sd-login p {
+  margin: 0;
+}
+.sd-login h1 {
+  font-size: clamp(32px, 3.2vw, 42px);
+  letter-spacing: -0.05em;
+  line-height: 1.2;
+  font-weight: 800;
+  margin-bottom: 10px;
+}
+.sd-login p,
+.sd-signup {
+  font-size: 15px;
+  color: var(--muted);
+}
+.sd-login form,
+.sd-result {
+  margin-top: 32px;
+}
+.sd-login label {
+  font-size: 14px;
+  font-weight: 700;
+  display: block;
+  margin-bottom: 8px;
+}
+.sd-field {
+  padding: 0 16px;
+  border: 1px solid #ded8e5;
+  border-radius: 15px;
+  color: var(--muted);
+  transition:
+    box-shadow 0.2s,
+    border-color 0.2s;
+}
+.sd-field:focus-within {
+  border-color: var(--purple);
+  box-shadow: 0 0 0 4px #7800bd10;
+  color: var(--purple);
+}
+.sd-field:has([aria-invalid="true"]) {
+  border-color: #b32647;
+}
+.sd-field input {
+  font: inherit;
+  color: var(--ink);
+  height: 54px;
+  background: transparent;
+  border: 0;
+  outline: none;
+  min-width: 0;
+  flex: 1;
+}
+.sd-field input::placeholder {
+  color: #88818e;
+}
+#sd-error:not(:empty) {
+  color: #ac2442;
+  margin-top: 7px;
+  font-size: 14px;
+}
+.sd-login button,
+.sd-login a {
+  font: inherit;
+  font-weight: 800;
+  cursor: pointer;
+  border: 0;
+  text-decoration: none;
+}
+.sd-primary {
+  margin-top: 20px;
+  color: white;
+  background: var(--purple);
+  border-radius: 15px;
+  justify-content: center;
+  width: 100%;
+  min-height: 56px;
+  transition: background 0.2s;
+}
+.sd-primary:hover {
+  background: #62009a;
+}
+.sd-primary:disabled {
+  opacity: 0.7;
+  cursor: wait;
+}
+.sd-login :is(button, a):focus-visible {
+  outline: 3px solid #b274dc;
+  outline-offset: 4px;
+}
+.sd-signup {
+  justify-content: center;
+  gap: 5px;
+  margin-top: 20px;
+  flex-wrap: wrap;
+}
+.sd-login .sd-link {
+  background: none;
+  color: var(--purple);
+  padding: 10px 0;
+  display: inline-block;
+}
+.sd-link:hover {
+  text-decoration: underline;
+}
+.sd-privacy {
+  margin-top: 34px;
+  justify-content: center;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.sd-result {
+  padding: 20px;
+  background: #f8f2fc;
+  border-radius: 16px;
+  color: var(--purple);
+  overflow-wrap: anywhere;
+}
+.sd-result h2 {
+  font-size: 20px;
+  color: var(--ink);
+  margin: 6px 0;
+}
+.sd-login .sd-note {
+  font-size: 13px;
+  text-align: center;
+}
+@media (max-width: 760px) {
+  .sd-login {
+    padding: 0;
+    background: white;
+    align-items: start;
+  }
+  .sd-panel {
+    display: block;
+    border-radius: 0;
+    box-shadow: none;
+    max-width: 540px;
+  }
+  .sd-portrait {
+    height: clamp(165px, 31svh, 310px);
+    border-radius: 0 0 30px 30px;
+    object-position: 50% 42%;
+  }
+  .sd-content {
+    padding: 28px clamp(20px, 6vw, 36px)
+      calc(22px + env(safe-area-inset-bottom));
+  }
+  .sd-brand {
+    margin-bottom: 24px;
+    font-size: 21px;
+  }
+  .sd-brand img {
+    width: 34px;
+    height: 32px;
+  }
+  .sd-login form {
+    margin-top: 24px;
+  }
+  .sd-privacy {
+    margin-top: 22px;
+  }
+}
+@media (max-height: 670px) and (max-width: 760px) {
+  .sd-portrait {
+    height: 145px;
+  }
+  .sd-content {
+    padding-top: 18px;
+  }
+  .sd-brand {
+    margin-bottom: 14px;
+  }
+}
