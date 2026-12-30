@@ -41,8 +41,8 @@ export default function Login({
     setStatus("sending");
     setApiError("");
     try {
-      // Request OTP from backend
-      await api.post("/auth/login", { email: address });
+      // Request OTP from backend (customer login - no password required)
+      await api.post("/auth/customer-login", { email: address });
       setStatus("sent");
     } catch (err) {
       // Extract error message from API response
