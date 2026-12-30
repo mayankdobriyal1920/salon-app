@@ -33,4 +33,3 @@ Everything else (wallet, payments, loyalty, reviews, chat, marketing, staff mana
 ## Status
 
 Documentation phase — implementation begins after spec sign-off.
-# salon-app
