@@ -8,12 +8,8 @@ import { createRoot } from "react-dom/client";
 import Login from "./Login";
 import Signup from "./Signup";
 import VerifyEmail from "./VerifyEmail";
+import { isAuthenticated, logout, getUser } from "./lib/auth";
 
-const demoRequest = () => new Promise((resolve) => setTimeout(resolve, 450));
-async function demoVerify({ code }) {
-  await demoRequest();
-  return code === "123456";
-}
 function App() {
   const [area, setArea] = useState(areas[0]);
   const [saved, setSaved] = useState([]);
@@ -28,10 +24,20 @@ function App() {
   }));
   const [bookings, setBookings] = useState([]);
   const ledger = React.useRef([]);
-  const [contact, setContact] = useState({
-    fullName: "Ananya Sharma",
-    phone: "+91 98765 43210",
+  const [contact, setContact] = useState(() => {
+    const user = getUser();
+    return user
+      ? { fullName: user.fullName || "", phone: user.phone || "" }
+      : { fullName: "", phone: "" };
   });
+
+  // Auth guard: if not logged in, force login page
+  useEffect(() => {
+    if (!isAuthenticated() && !["#login", "#signup", "#verify"].includes(route)) {
+      window.location.hash = "#login";
+    }
+  }, [route, isAuthenticated()]);
+
   function getSlots(day, minutes, id, now) {
     return availableTimes(day, minutes, id, now).filter((m) => {
       const ms = day * 86400000 - 19800000 + m * 60000;
@@ -40,7 +46,8 @@ function App() {
       );
     });
   }
-  function confirm(data) {
+
+  async function confirm(data) {
     const ms = Date.parse(data.startAt);
     if (
       !getSlots(
@@ -56,11 +63,8 @@ function App() {
     setBookings(ledger.current);
     return item;
   }
+
   const salon = examples.find((s) => route === "#salon-" + s.id) || null;
-  const [session, setSession] = useState({
-    origin: "#login",
-    email: "ananya@example.com",
-  });
   useEffect(() => {
     function navigate() {
       setRoute(location.hash);
@@ -69,6 +73,7 @@ function App() {
     window.addEventListener("hashchange", navigate);
     return () => window.removeEventListener("hashchange", navigate);
   }, []);
+
   useEffect(() => {
     document.title =
       !route || route === "#review"
@@ -83,21 +88,10 @@ function App() {
                   ? "Choose location"
                   : "Explore salons")) + " · SalonDesk";
   }, [route]);
-  function begin(data) {
-    if (location.hash !== route) return;
-    setContact(
-      typeof data === "string"
-        ? { fullName: "", phone: "" }
-        : { fullName: data.fullName, phone: data.phone },
-    );
-    setSession(
-      typeof data === "string"
-        ? { origin: "#login", email: data }
-        : { origin: "#signup", email: data.email, details: data },
-    );
-    location.hash = "verify";
-  }
+
   const current = examples.find((s) => s.id === draft.salonId);
+
+  // Auth-protected routes
   if (
     (!route || route === "#review") &&
     draft.startAt &&
@@ -109,7 +103,7 @@ function App() {
         salon={current}
         services={services}
         draft={draft}
-        email={session.email}
+        email={getUser()?.email || ""}
         contact={contact}
         onContact={setContact}
         onTime={() => (location.hash = "time")}
@@ -124,6 +118,7 @@ function App() {
         onExplore={() => (location.hash = "explore")}
       />
     );
+
   if (
     (route === "#time" || route === "#review" || !route) &&
     current &&
@@ -143,6 +138,7 @@ function App() {
         onBack={() => (location.hash = "salon-" + current.id)}
       />
     );
+
   if (salon && distanceKm(area, salon) <= 2)
     return (
       <SalonDetails
@@ -169,6 +165,7 @@ function App() {
         onBack={() => (location.hash = "explore")}
       />
     );
+
   if (route === "#location")
     return (
       <LocationPage
@@ -180,6 +177,7 @@ function App() {
         }}
       />
     );
+
   if (!["#login", "#signup", "#verify"].includes(route))
     return (
       <Explore
@@ -188,47 +186,37 @@ function App() {
         area={area}
         saved={saved}
         onSavedChange={setSaved}
-        email={session.email}
+        email={getUser()?.email || ""}
         onChangeLocation={() => (location.hash = "location")}
         onLogout={() => {
-          setSaved([]);
-          ledger.current = [];
-          setBookings([]);
-          setContact({ fullName: "", phone: "" });
-          setDraft({ salonId: 1, serviceIds: [0, 2] });
-          setArea(areas[0]);
-          setSession({ origin: "#login", email: "" });
-          location.hash = "login";
+          logout();
         }}
       />
     );
+
   if (route === "#login")
     return (
       <Login
-        initialEmail={session.email}
+        initialEmail={getUser()?.email || ""}
         signupHref="#signup"
-        requestCode={demoRequest}
-        onCodeRequested={begin}
       />
     );
+
   if (route === "#signup")
     return (
       <Signup
-        initialValues={session.details}
+        initialValues={undefined}
         loginHref="#login"
-        requestCode={demoRequest}
-        onCodeRequested={begin}
       />
     );
+
   return (
     <VerifyEmail
-      email={session.email}
-      onChangeEmail={() => (location.hash = session.origin)}
-      verifyCode={demoVerify}
-      onVerified={() => (location.hash = "location")}
-      resendCode={demoRequest}
-      preview
+      email={getUser()?.email || ""}
+      onChangeEmail={() => (window.location.hash = "#login")}
+      preview={false}
     />
   );
 }
+
 createRoot(document.getElementById("root")).render(<App />);

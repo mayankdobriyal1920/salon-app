@@ -11,41 +11,43 @@ import "@fontsource/manrope/latin-700.css";
 import "@fontsource/manrope/latin-800.css";
 import logo from "./assets/logo.png";
 import portrait from "./assets/hair.jpg";
+import { api } from "./lib/api";
+import { setUser } from "./lib/auth";
 import "./Login.css";
 
 export default function Login({
-  requestCode,
   initialEmail = "",
-  onCodeRequested,
-  signupHref = "/signup",
+  signupHref = "#signup",
   preview = false,
 }) {
   const field = useRef(null);
   const [email, setEmail] = useState(initialEmail);
-  const [status, setStatus] = useState("idle");
+  const [status, setStatus] = useState("idle"); // idle | sending | sent | failed
   const busy = status === "sending";
+
   async function submit(event) {
     event.preventDefault();
     if (busy) return;
     const address = email.trim();
     if (
-      !field.current.validity.valid ||
+      !field.current?.validity.valid ||
       !/^\S+@[^@\s]+\.[^@\s]+$/.test(address)
     ) {
       setStatus("invalid");
-      field.current.focus();
+      field.current?.focus();
       return;
     }
     setStatus("sending");
     try {
-      await requestCode(address);
-    } catch {
+      // Request OTP from backend
+      await api.post("/auth/login", { email: address });
+      setStatus("sent");
+    } catch (err) {
       setStatus("failed");
       return;
     }
-    setStatus("sent");
-    onCodeRequested?.(address);
   }
+
   return (
     <main className="sd-login">
       <article className="sd-panel" aria-labelledby="sd-title">
@@ -62,7 +64,9 @@ export default function Login({
           {status === "sent" ? (
             <div className="sd-result" role="status">
               <CheckCircle2 aria-hidden="true" size={30} />
-              <h2>{preview ? "Demo complete" : "Check your email"}</h2>
+              <h2>
+                {preview ? "Demo complete" : "Check your email"}
+              </h2>
               <p>
                 {preview
                   ? "No email was sent. The next step is code verification for "
@@ -72,9 +76,13 @@ export default function Login({
               <button
                 type="button"
                 className="sd-link"
-                onClick={() => setStatus("idle")}
+                onClick={() => {
+                  setStatus("idle");
+                  window.location.hash = "#verify";
+                  window.location.reload();
+                }}
               >
-                Change email
+                Continue to code verification
               </button>
             </div>
           ) : (

@@ -15,6 +15,7 @@ import "@fontsource/manrope/latin-500.css";
 import "@fontsource/manrope/latin-700.css";
 import "@fontsource/manrope/latin-800.css";
 import logo from "./assets/logo.png";
+import { api } from "./lib/api";
 import "./ReviewBooking.css";
 
 const price = (n) => "₹" + n.toLocaleString("en-IN");
@@ -85,16 +86,23 @@ export default function ReviewBooking({
     setBusy(true);
     setError("");
     try {
-      await onConfirm({
-        ...draft,
-        minutes,
+      const res = await api.post("/appointments", {
+        salonId: draft.salonId,
+        serviceIds: draft.serviceIds,
+        startAt: draft.startAt,
         total,
-        name: salon.name,
-        label: date + " · " + range,
-        serviceNames: rows.map((r) => r[0]).join(", "),
+        minutes,
         customer: { ...contact, email },
       });
-      window.scrollTo(0, 0);
+      // Server returns the created appointment
+      setBusy(false);
+      if (res.appointment) {
+        window.scrollTo(0, 0);
+        // Show receipt by navigating with receipt data
+        window.location.hash = "#review";
+        // Mark as receipt via a global or reload
+        window.location.reload();
+      }
     } catch {
       lock.current = false;
       setError("This time is no longer available. Please choose another time.");

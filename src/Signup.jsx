@@ -13,6 +13,8 @@ import "@fontsource/manrope/latin-700.css";
 import "@fontsource/manrope/latin-800.css";
 import logo from "./assets/logo.png";
 import portrait from "./assets/hair.jpg";
+import { api } from "./lib/api";
+import { setToken, setUser } from "./lib/auth";
 import "./Signup.css";
 
 const fields = [
@@ -21,10 +23,8 @@ const fields = [
   ["email", "Email address", "you@example.com", "email", "email", Mail],
 ];
 export default function Signup({
-  requestCode,
   initialValues,
-  onCodeRequested,
-  loginHref = "/login",
+  loginHref = "#login",
   preview = false,
 }) {
   const [values, update] = useState(
@@ -60,13 +60,14 @@ export default function Signup({
     }
     setStatus("sending");
     try {
-      await requestCode(data);
+      const res = await api.post("/auth/register", data);
+      setToken(res.token);
+      setUser(res.user);
+      setStatus("sent");
     } catch {
       setStatus("failed");
       return;
     }
-    setStatus("sent");
-    onCodeRequested?.(data);
   }
   return (
     <main className="su-login">
@@ -83,19 +84,25 @@ export default function Signup({
           {status === "sent" ? (
             <div className="su-result" role="status">
               <CheckCircle2 size={28} aria-hidden="true" />
-              <h2>{preview ? "Ready for verification" : "Check your email"}</h2>
+              <h2>
+                {preview ? "Ready for verification" : "Account created"}
+              </h2>
               <p>
                 {preview
                   ? "Preview only. No code was sent to "
-                  : "We sent a one-time code to "}
+                  : "Account created. A verification code was sent to "}
                 <strong>{values.email.trim()}</strong>.
               </p>
               <button
                 type="button"
                 className="su-link"
-                onClick={() => setStatus("idle")}
+                onClick={() => {
+                  setStatus("idle");
+                  window.location.hash = "#verify";
+                  window.location.reload();
+                }}
               >
-                Edit details
+                Continue to code verification
               </button>
             </div>
           ) : (
@@ -137,18 +144,18 @@ export default function Signup({
                 ))}
                 <div role="alert" className="su-error">
                   {status === "failed"
-                    ? "We couldn’t send the code. Please try again."
+                    ? "We couldn’t create the account. Please try again."
                     : ""}
                 </div>
                 <button type="submit" className="su-primary" disabled={busy}>
                   {busy ? (
                     <>
-                      Sending code…{" "}
+                      Creating account…{" "}
                       <LoaderCircle size={20} aria-hidden="true" />
                     </>
                   ) : (
                     <>
-                      Send email code{" "}
+                      Create account{" "}
                       <ArrowRight size={20} aria-hidden="true" />
                     </>
                   )}

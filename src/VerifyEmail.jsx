@@ -12,24 +12,24 @@ import "@fontsource/manrope/latin-700.css";
 import "@fontsource/manrope/latin-800.css";
 import logo from "./assets/logo.png";
 import portrait from "./assets/hair.jpg";
+import { api } from "./lib/api";
+import { setToken, setUser } from "./lib/auth";
 import "./VerifyEmail.css";
 
 export default function VerifyEmail({
   email,
   onChangeEmail,
-  verifyCode,
-  resendCode,
-  onVerified,
   preview = false,
 }) {
   const input = useRef(null);
   const [code, setCode] = useState("");
-  const [state, setState] = useState("idle");
+  const [state, setState] = useState("idle"); // idle | checking | resending | done | resent
   const [error, setError] = useState("");
   const [seconds, setSeconds] = useState(30);
   const [until, setUntil] = useState(() => Date.now() + 30000);
   const [cursor, setCursor] = useState(0);
   const busy = state === "checking" || state === "resending";
+
   useEffect(() => {
     function update() {
       const remaining = Math.max(0, Math.ceil((until - Date.now()) / 1000));
@@ -40,6 +40,7 @@ export default function VerifyEmail({
     update();
     return () => clearInterval(timer);
   }, [until]);
+
   function enter(value) {
     const digits = value.replace(/\D/g, "").slice(0, 6);
     setCode(digits);
@@ -47,46 +48,41 @@ export default function VerifyEmail({
     setError("");
     setState("idle");
   }
+
   async function submit(e) {
     e.preventDefault();
     if (busy || code.length !== 6) return;
     setState("checking");
     setError("");
-    let ok;
     try {
-      ok = await verifyCode({ email, code });
+      const res = await api.post("/auth/verify-otp", { email, code });
+      setToken(res.token);
+      setUser(res.user);
+      setState("done");
     } catch {
       setState("idle");
-      setError("We couldn’t verify your code. Please try again.");
-      return;
-    }
-    if (ok !== true) {
-      enter("");
       setError("Incorrect or expired code. Please try again.");
       input.current?.focus();
-      return;
     }
-    setState("done");
-    setCode("");
-    onVerified?.(email);
   }
+
   async function resend() {
     if (busy || seconds) return;
     setState("resending");
     setError("");
     try {
-      await resendCode(email);
+      await api.post("/auth/login", { email });
+      enter("");
+      setState("resent");
+      setSeconds(30);
+      setUntil(Date.now() + 30000);
+      input.current?.focus();
     } catch {
       setError("Couldn’t resend the code. Please try again.");
       setState("idle");
-      return;
     }
-    enter("");
-    setState("resent");
-    setSeconds(30);
-    setUntil(Date.now() + 30000);
-    input.current?.focus();
   }
+
   return (
     <main className="otp-page">
       <article className="otp-panel" aria-labelledby="otp-title">
@@ -114,7 +110,12 @@ export default function VerifyEmail({
               {preview && (
                 <button className="otp-primary" onClick={onChangeEmail}>
                   Back to{" "}
-                  {location.hash === "#verify" ? "account details" : "login"}
+                  {window.location.hash === "#verify" ? "account details" : "login"}
+                </button>
+              )}
+              {!preview && (
+                <button className="otp-primary" onClick={() => (window.location.hash = "#explore")}>
+                  Continue to salons
                 </button>
               )}
             </section>
