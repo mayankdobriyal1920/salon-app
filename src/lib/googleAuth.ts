@@ -8,6 +8,8 @@
  * This stub compiles cleanly and returns a clear "not configured" error until
  * the native/web OAuth flow is wired with the correct provider API for the
  * installed expo-sdk version.
+ * All native module imports are lazy (inside functions) so the web export
+ * does not fail on native-only modules.
  */
 import { Platform } from "react-native";
 

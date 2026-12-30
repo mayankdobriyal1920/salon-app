@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SalonApp — Book your next salon visit near you</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --primary: #7652BE;
+      --primary-hover: #6242A5;
+      --primary-strong: #7331B6;
+      --primary-soft: #EEE8FC;
+      --background: #F8F9FC;
+      --surface: #FFFFFF;
+      --foreground: #182033;
+      --muted: #596579;
+      --text-muted: #667085;
+      --border: #E2E6EF;
+      --radius-control: 8px;
+      --radius-card: 12px;
+      --font-body: "Inter", "Noto Sans Devanagari", system-ui, -apple-system, sans-serif;
+    }
+    body {
+      font-family: var(--font-body);
+      background: var(--background);
+      color: var(--foreground);
+      line-height: 1.5;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      padding: 48px 32px;
+      max-width: 420px;
+      width: 100%;
+      box-shadow: 0 1px 2px rgba(24, 32, 51, 0.04), 0 4px 12px rgba(24, 32, 51, 0.05);
+    }
+    .brand { text-align: center; margin-bottom: 32px; }
+    .mark { font-size: 48px; color: var(--primary); margin-bottom: 8px; }
+    h1 { font-size: 28px; font-weight: 800; color: var(--foreground); margin-bottom: 8px; letter-spacing: -0.05em; }
+    p.subtitle { font-size: 14px; color: var(--muted); text-align: center; margin-bottom: 24px; }
+    .btn {
+      width: 100%;
+      background: linear-gradient(10deg, var(--primary-hover), var(--primary-strong));
+      border: none;
+      border-radius: var(--radius-control);
+      color: #fff;
+      font-size: 15px;
+      font-weight: 600;
+      padding: 14px 16px;
+      min-height: 48px;
+      cursor: pointer;
+      text-align: left;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .btn:hover { filter: brightness(0.97); }
+    .g-mark {
+      width: 20px; height: 20px; border-radius: 4px;
+      background: #fff; color: var(--primary); display: inline-flex;
+      align-items: center; justify-content: center; font-weight: 800; font-size: 14px;
+    }
+    .note { font-size: 13px; color: var(--text-muted); text-align: center; line-height: 1.5; }
+    .status { margin-top: 24px; padding: 12px 16px; background: var(--primary-soft); border-radius: var(--radius-control); font-size: 13px; color: var(--primary); text-align: center; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="brand">
+      <div class="mark">✂</div>
+      <h1>SalonApp</h1>
+      <p class="subtitle">Book your next salon visit near you</p>
+    </div>
+    <button class="btn" onclick="location.href='https://app.salonstudio.space/login'">
+      <span class="g-mark">G</span>
+      Continue with Google
+    </button>
+    <p class="note">We use your name and phone to match your salon bookings.</p>
+    <div class="status">
+      <strong>Coming soon</strong> &mdash; Google login, nearby salons (≤2 km), and appointment booking.
+    </div>
+  </div>
+</body>
+</html>
