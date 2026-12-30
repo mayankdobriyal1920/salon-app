@@ -1,5 +1,6 @@
 /**
  * PhoneInput — Indian mobile with +91 prefix, digit normalization.
+ * Professional styling matching SalonDesk form controls.
  */
 
 import { forwardRef, useState } from "react";
@@ -22,14 +23,18 @@ export const PhoneInput = forwardRef<TextInput, PhoneInputProps>(
   ({ label = "Phone number", required = false, error, value, onChangeText, placeholder, style, textStyle, editable = true }, ref) => {
     const [focused, setFocused] = useState(false);
     const hasError = !!error && focused;
+    const borderColor = hasError ? colors.errorText : colors.border;
     return (
       <View style={[styles.wrapper, style]}>
         {label && (
-          <Text style={[styles.label, required && { color: colors.errorText }]}>
+          <Text style={[styles.label, required && { color: colors.primary }]}>
             {label}{required ? " *" : ""}
           </Text>
         )}
-        <View style={styles.row}>
+        <View style={[
+          styles.row,
+          { borderColor },
+        ]}>
           <Text style={styles.prefix}>+91</Text>
           <TextInput
             ref={ref}
@@ -69,7 +74,6 @@ const styles = StyleSheet.create({
     alignItems: "center",
     backgroundColor: colors.surfaceMuted,
     borderWidth: 1,
-    borderColor: colors.border,
     borderRadius: radius.control,
     overflow: "hidden",
   },

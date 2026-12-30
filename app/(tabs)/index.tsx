@@ -1,5 +1,6 @@
 /**
  * Home — Nearby salons within default 2 km with available time chips.
+ * Professional UI matching SalonDesk design system.
  */
 
 import { useEffect, useState } from "react";
@@ -7,7 +8,11 @@ import { View, Text, FlatList, StyleSheet, TouchableOpacity, ActivityIndicator, 
 import { useAuth } from "@/store/authStore";
 import { publicApi } from "@/lib/api";
 import { clampRadius } from "@/lib/validation";
-import { AppButton, EmptyState, StatusChip } from "@/components/ui";
+import {
+  AppButton,
+  EmptyState,
+  SalonCard,
+} from "@/components/ui";
 import { colors, fontSize, fontWeight, spacing } from "@/theme/tokens";
 
 interface Salon {
@@ -48,7 +53,6 @@ export default function HomeScreen() {
   const { status } = useAuth();
   const [radius, setRadius] = useState(2000);
   const [salons, setSalons] = useState<Salon[]>([]);
-  const [, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
@@ -57,11 +61,8 @@ export default function HomeScreen() {
   }, [status, radius]);
 
   async function fetchNearby() {
-    setLoading(true);
-    setError(null);
     try {
-      // Location permission/coords are wired via expo-location (TASK-401).
-      // Until then, use a demo centre point so the UI is verifiable.
+      // Use demo center coordinates (Bengaluru) until location permission is wired
       const lat = 12.9716;
       const lng = 77.5946;
       const res = await publicApi.get<{ salons: Salon[] }>(
@@ -71,15 +72,7 @@ export default function HomeScreen() {
     } catch (err: any) {
       setError(err?.message || "Could not load nearby salons.");
       setSalons([]);
-    } finally {
-      setLoading(false);
     }
-  }
-
-  function formatDistance(m?: number): string {
-    if (m == null) return "";
-    if (m < 1000) return `<1 km`;
-    return `${(m / 1000).toFixed(1)} km`;
   }
 
   if (status === "loading") {
@@ -126,37 +119,11 @@ export default function HomeScreen() {
         showsVerticalScrollIndicator={false}
         contentContainerStyle={styles.listContent}
         renderItem={({ item }) => (
-          <TouchableOpacity style={styles.card} onPress={() => {}}>
-            <View style={styles.cardLeft}>
-              {item.logoUrl ? (
-                <View style={styles.photo} />
-              ) : (
-                <View style={styles.initialTile}>
-                  <Text style={styles.initialText}>{item.name.charAt(0)}</Text>
-                </View>
-              )}
-              <View style={styles.info}>
-                <Text style={styles.salonName}>{item.name}</Text>
-                <Text style={styles.salonAddress}>{item.address}</Text>
-                <View style={styles.distanceRow}>
-                  <Text style={styles.distanceText}>{formatDistance(item.distanceMeters)} away</Text>
-                  <StatusChip status={item.isOpenNow ? "confirmed" : "cancelled"} label={item.isOpenNow ? "Open" : "Closed"} />
-                </View>
-                <Text style={styles.startPrice}>Services from ₹{item.startingPrice ?? 0}</Text>
-                <View style={styles.slotRow}>
-                  <Text style={styles.nextLabel}>Next:</Text>
-                  {(item.quickSlots ?? []).map((slot) => (
-                    <TouchableOpacity key={slot} style={styles.slotChip} onPress={() => {}}>
-                      <Text style={styles.slotText}>{slot}</Text>
-                    </TouchableOpacity>
-                  ))}
-                </View>
-              </View>
-            </View>
-            <View style={styles.cardRight}>
-              <Text style={styles.bookLabel}>Book</Text>
-            </View>
-          </TouchableOpacity>
+          <SalonCard
+            salon={item}
+            onPress={() => {}}
+            onSlotPress={() => {}}
+          />
         )}
         ListEmptyComponent={
           <EmptyState
@@ -265,98 +232,5 @@ const styles = StyleSheet.create({
     fontSize: fontSize.md,
     fontWeight: fontWeight.bold,
     color: colors.foreground,
-  },
-  card: {
-    backgroundColor: colors.surface,
-    borderWidth: 1,
-    borderColor: colors.border,
-    borderRadius: 12,
-    padding: spacing.md,
-    flexDirection: "row",
-    justifyContent: "space-between",
-    alignItems: "center",
-  },
-  cardLeft: {
-    flex: 1,
-    gap: spacing.sm,
-  },
-  photo: {
-    width: 48,
-    height: 48,
-    backgroundColor: colors.primarySoft,
-    borderRadius: 8,
-  },
-  initialTile: {
-    width: 48,
-    height: 48,
-    backgroundColor: colors.primarySoft,
-    borderRadius: 8,
-    alignItems: "center",
-    justifyContent: "center",
-  },
-  initialText: {
-    fontSize: fontSize.md,
-    fontWeight: fontWeight.bold,
-    color: colors.primary,
-  },
-  info: {
-    gap: spacing.xs,
-  },
-  salonName: {
-    fontSize: fontSize.lg,
-    fontWeight: fontWeight.bold,
-    color: colors.foreground,
-  },
-  salonAddress: {
-    fontSize: fontSize.caption,
-    color: colors.muted,
-    maxWidth: 200,
-  },
-  distanceRow: {
-    flexDirection: "row",
-    alignItems: "center",
-    gap: spacing.sm,
-    marginTop: spacing.xs,
-  },
-  distanceText: {
-    fontSize: fontSize.body,
-    fontWeight: fontWeight.semibold,
-    color: colors.foreground,
-  },
-  startPrice: {
-    fontSize: fontSize.caption,
-    color: colors.muted,
-    marginTop: spacing.xs,
-  },
-  slotRow: {
-    flexDirection: "row",
-    gap: spacing.sm,
-    marginTop: spacing.sm,
-  },
-  nextLabel: {
-    fontSize: fontSize.caption,
-    color: colors.muted,
-    marginRight: 4,
-  },
-  slotChip: {
-    backgroundColor: colors.primaryPale,
-    borderWidth: 1,
-    borderColor: colors.primaryLavender,
-    borderRadius: 6,
-    paddingHorizontal: 8,
-    paddingVertical: 4,
-  },
-  slotText: {
-    fontSize: fontSize.caption,
-    fontWeight: fontWeight.semibold,
-    color: colors.primary,
-  },
-  cardRight: {
-    alignItems: "center",
-  },
-  bookLabel: {
-    fontSize: fontSize.body,
-    fontWeight: fontWeight.bold,
-    color: colors.primary,
   },
 });

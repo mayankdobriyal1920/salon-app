@@ -1,5 +1,6 @@
 /**
  * Profile — name, phone, Sign out.
+ * Professional UI matching SalonDesk design system.
  */
 
 import { useState } from "react";

@@ -1,5 +1,5 @@
 /**
- * Auth group layout — no header, background fills screen.
+ * Auth group layout — full-screen background, no header.
  */
 
 import { Slot } from "expo-router";

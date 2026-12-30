@@ -1,21 +1,29 @@
 /**
  * Salon booking screen — select services, pick a time slot, confirm.
+ * Professional UI matching SalonDesk design system.
  */
 
+import { useEffect, useState } from "react";
+import { View, Text, FlatList, ActivityIndicator, StyleSheet, Platform } from "react-native";
 import { useRouter, useLocalSearchParams } from "expo-router";
-import { useState, useEffect } from "react";
-import { View, Text, FlatList, ActivityIndicator, StyleSheet, TouchableOpacity, Platform } from "react-native";
 import { publicApi } from "@/lib/api";
-import { AppButton, EmptyState, PreviewModal } from "@/components/ui";
+import {
+  AppButton,
+  EmptyState,
+  PreviewModal,
+  ServiceCard,
+  TimeSlotChip,
+  DateChip,
+} from "@/components/ui";
 import { colors, fontSize, fontWeight, spacing } from "@/theme/tokens";
 
 interface Service {
   id: string;
   name: string;
   durationMinutes: number;
-  description?: string;
   price: number;
   categoryPrices?: Record<string, number>;
+  description?: string;
 }
 
 interface Slot {
@@ -32,6 +40,8 @@ interface Salon {
   logoUrl?: string;
 }
 
+const DEFAULT_CATEGORY: "women" | "men" | "child" = "women";
+
 export default function SalonBookingScreen() {
   const router = useRouter();
   const params = useLocalSearchParams();
@@ -47,7 +57,7 @@ export default function SalonBookingScreen() {
   const [error, setError] = useState<string | null>(null);
   const [confirmOpen, setConfirmOpen] = useState(false);
 
-  const category = "women";
+  const category = DEFAULT_CATEGORY;
 
   useEffect(() => {
     if (!salonId) return;
@@ -88,7 +98,7 @@ export default function SalonBookingScreen() {
         `/salons/${salonId}/slots?date=${date}&durationMinutes=${totalDuration}`
       );
       setSlots(res.slots ?? []);
-    } catch (err: any) {
+    } catch {
       setSlots([]);
     }
   }
@@ -98,13 +108,21 @@ export default function SalonBookingScreen() {
       const next = { ...prev };
       if (next[id]) {
         delete next[id];
-        delete quantity[id];
       } else {
         next[id] = true;
       }
       return next;
     });
     setQuantity((prev) => ({ ...prev, [id]: 1 }));
+  }
+
+  function changeQty(id: string, delta: number) {
+    setQuantity((prev) => {
+      const next = { ...prev };
+      const newVal = Math.max(1, (next[id] ?? 1) + delta);
+      next[id] = newVal;
+      return next;
+    });
   }
 
   function confirmBooking() {
@@ -155,7 +173,15 @@ export default function SalonBookingScreen() {
   return (
     <View style={styles.container}>
       <View style={styles.header}>
-        {salon?.logoUrl ? <View style={styles.photo} /> : <View style={styles.initialTile}><Text style={styles.initialText}>{salon?.name.charAt(0) ?? "S"}</Text></View>}
+        {salon?.logoUrl ? (
+          <View style={styles.photoWrapper}>
+            <Text style={styles.initialText}>{salon.name.charAt(0)}</Text>
+          </View>
+        ) : (
+          <View style={styles.initialTile}>
+            <Text style={styles.initialText}>{salon?.name.charAt(0) ?? "S"}</Text>
+          </View>
+        )}
         <View style={styles.info}>
           <Text style={styles.salonName}>{salon?.name ?? "Salon"}</Text>
           <Text style={styles.salonAddress}>{salon?.address ?? ""}</Text>
@@ -175,29 +201,15 @@ export default function SalonBookingScreen() {
         contentContainerStyle={styles.listContent}
         renderItem={({ item }) => {
           const isSel = !!selected[item.id];
-          const price = item.categoryPrices?.[category] ?? item.price;
           return (
-            <TouchableOpacity
-              style={[styles.serviceRow, isSel && styles.serviceRowActive]}
-              onPress={() => toggleService(item.id)}
-            >
-              <View style={styles.serviceLeft}>
-                <View style={[styles.radio, isSel && styles.radioActive]} />
-                <View style={styles.serviceInfo}>
-                  <Text style={styles.serviceName}>{item.name}</Text>
-                  <Text style={styles.serviceMeta}>{item.durationMinutes} min · ₹{price}</Text>
-                </View>
-              </View>
-              <View style={styles.qtyControls}>
-                <TouchableOpacity style={styles.qtyBtn} onPress={() => setQuantity((prev) => ({ ...prev, [item.id]: Math.max(1, (prev[item.id] ?? 1) - 1) }))}>
-                  <Text>-</Text>
-                </TouchableOpacity>
-                <Text style={styles.qtyText}>{quantity[item.id] ?? 1}</Text>
-                <TouchableOpacity style={styles.qtyBtn} onPress={() => setQuantity((prev) => ({ ...prev, [item.id]: (prev[item.id] ?? 1) + 1 }))}>
-                  <Text>+</Text>
-                </TouchableOpacity>
-              </View>
-            </TouchableOpacity>
+            <ServiceCard
+              service={item}
+              selected={isSel}
+              quantity={quantity[item.id] ?? 1}
+              category={category}
+              onToggle={() => toggleService(item.id)}
+              onQtyChange={(delta) => changeQty(item.id, delta)}
+            />
           );
         }}
       />
@@ -205,12 +217,18 @@ export default function SalonBookingScreen() {
       <View style={styles.section}>
         <Text style={styles.sectionTitle}>Select date & time</Text>
         <View style={styles.dateRow}>
-          <TouchableOpacity style={styles.dateBtn} onPress={() => setDate(new Date().toISOString().slice(0, 10))}>
-            <Text style={styles.dateText}>Today</Text>
-          </TouchableOpacity>
-          <TouchableOpacity style={styles.dateBtn} onPress={() => setDate(new Date(Date.now() + 86400000).toISOString().slice(0, 10))}>
-            <Text style={styles.dateText}>Tomorrow</Text>
-          </TouchableOpacity>
+          <DateChip
+            date={new Date().toISOString().slice(0, 10)}
+            label="Today"
+            selected={date === new Date().toISOString().slice(0, 10)}
+            onPress={(d) => setDate(d)}
+          />
+          <DateChip
+            date={new Date(Date.now() + 86400000).toISOString().slice(0, 10)}
+            label="Tomorrow"
+            selected={date === new Date(Date.now() + 86400000).toISOString().slice(0, 10)}
+            onPress={(d) => setDate(d)}
+          />
         </View>
         <FlatList
           data={slots}
@@ -219,14 +237,11 @@ export default function SalonBookingScreen() {
           showsHorizontalScrollIndicator={false}
           contentContainerStyle={styles.slotList}
           renderItem={({ item }) => (
-            <TouchableOpacity
-              style={[styles.slotChip, item.available && !selectedSlot ? {} : styles.slotChipAvailable, item.startTime === selectedSlot?.startTime && styles.slotChipSelected, !item.available && styles.slotChipDisabled]}
-              onPress={() => item.available && setSelectedSlot(item)}
-            >
-              <Text style={[styles.slotText, item.available ? {} : styles.slotTextDisabled]}>
-                {item.startTime}
-              </Text>
-            </TouchableOpacity>
+            <TimeSlotChip
+              slot={item}
+              selected={selectedSlot?.startTime === item.startTime}
+              onPress={(s) => setSelectedSlot(s)}
+            />
           )}
         />
         {slots.length === 0 && !error && (
@@ -294,11 +309,13 @@ const styles = StyleSheet.create({
     paddingTop: Platform.OS === "ios" ? spacing.md : spacing.sm,
     paddingBottom: spacing.md,
   },
-  photo: {
+  photoWrapper: {
     width: 48,
     height: 48,
     backgroundColor: colors.primarySoft,
     borderRadius: 8,
+    alignItems: "center",
+    justifyContent: "center",
   },
   initialTile: {
     width: 48,
@@ -342,71 +359,6 @@ const styles = StyleSheet.create({
     gap: spacing.md,
     paddingBottom: spacing.sm,
   },
-  serviceRow: {
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "space-between",
-    backgroundColor: colors.surface,
-    borderWidth: 1,
-    borderColor: colors.border,
-    borderRadius: 8,
-    padding: spacing.md,
-  },
-  serviceRowActive: {
-    borderColor: colors.primary,
-    backgroundColor: colors.primarySoft,
-  },
-  serviceLeft: {
-    flex: 1,
-    flexDirection: "row",
-    alignItems: "center",
-    gap: spacing.md,
-  },
-  radio: {
-    width: 20,
-    height: 20,
-    borderRadius: 10,
-    borderWidth: 2,
-    borderColor: colors.border,
-  },
-  radioActive: {
-    borderColor: colors.primaryStrong,
-    backgroundColor: colors.primaryStrong,
-  },
-  serviceInfo: {
-    gap: 2,
-  },
-  serviceName: {
-    fontSize: fontSize.body,
-    fontWeight: fontWeight.semibold,
-    color: colors.foreground,
-  },
-  serviceMeta: {
-    fontSize: fontSize.caption,
-    color: colors.muted,
-  },
-  qtyControls: {
-    flexDirection: "row",
-    alignItems: "center",
-    gap: 6,
-  },
-  qtyBtn: {
-    width: 28,
-    height: 28,
-    borderRadius: 6,
-    backgroundColor: colors.surfaceMuted,
-    alignItems: "center",
-    justifyContent: "center",
-    borderWidth: 1,
-    borderColor: colors.border,
-  },
-  qtyText: {
-    fontSize: fontSize.body,
-    fontWeight: fontWeight.bold,
-    color: colors.foreground,
-    minWidth: 24,
-    textAlign: "center",
-  },
   section: {
     paddingHorizontal: spacing.lg,
     gap: spacing.md,
@@ -422,50 +374,9 @@ const styles = StyleSheet.create({
     gap: spacing.sm,
     marginBottom: spacing.sm,
   },
-  dateBtn: {
-    backgroundColor: colors.surface,
-    borderWidth: 1,
-    borderColor: colors.border,
-    borderRadius: 8,
-    paddingHorizontal: 12,
-    paddingVertical: 8,
-    alignItems: "center",
-  },
-  dateText: {
-    fontSize: fontSize.body,
-    color: colors.foreground,
-  },
   slotList: {
     gap: spacing.sm,
     paddingHorizontal: spacing.lg,
-  },
-  slotChip: {
-    backgroundColor: colors.surface,
-    borderWidth: 1,
-    borderColor: colors.border,
-    borderRadius: 8,
-    paddingHorizontal: 12,
-    paddingVertical: 8,
-    alignItems: "center",
-    minWidth: 70,
-  },
-  slotChipAvailable: {},
-  slotChipSelected: {
-    backgroundColor: colors.primaryStrong,
-    borderColor: "transparent",
-  },
-  slotChipDisabled: {
-    backgroundColor: colors.surfaceMuted,
-    borderColor: colors.borderSoft,
-    opacity: 0.5,
-  },
-  slotText: {
-    fontSize: fontSize.body,
-    fontWeight: fontWeight.semibold,
-    color: colors.primary,
-  },
-  slotTextDisabled: {
-    color: colors.muted,
   },
   summary: {
     backgroundColor: colors.surface,

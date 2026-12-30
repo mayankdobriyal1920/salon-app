@@ -1,13 +1,14 @@
 /**
- * AppButton — primary / secondary / ghost variants.
- * Min 44px touch target, matches SalonDesk button language.
+ * AppButton — professional button matching SalonDesk design system.
+ * Variants: primary, secondary, ghost, outline, danger.
+ * Min 44px touch target, ripple on Android, disabled states.
  */
 
 import React, { forwardRef } from "react";
 import { Pressable, Text, StyleSheet, ViewStyle, TextStyle } from "react-native";
 import { colors, fontSize, fontWeight, touchTarget, radius } from "@/theme/tokens";
 
-type Variant = "primary" | "secondary" | "ghost";
+type Variant = "primary" | "secondary" | "ghost" | "outline" | "danger";
 
 interface AppButtonProps {
   variant?: Variant;
@@ -33,6 +34,22 @@ const variantStyles: Record<Variant, ViewStyle> = {
     backgroundColor: "transparent",
     borderColor: "transparent",
   },
+  outline: {
+    backgroundColor: "transparent",
+    borderColor: colors.border,
+  },
+  danger: {
+    backgroundColor: colors.errorSoft,
+    borderColor: colors.errorSoft,
+  },
+};
+
+const variantTextStyles: Record<Variant, TextStyle> = {
+  primary: { color: colors.textInverse },
+  secondary: { color: colors.foreground },
+  ghost: { color: colors.primary },
+  outline: { color: colors.foreground },
+  danger: { color: colors.errorText },
 };
 
 const lineHeightValue = fontSize.body * 1.25;
@@ -63,10 +80,11 @@ export const AppButton = forwardRef<React.ComponentRef<typeof Pressable>, AppBut
           style={[
             styles.text,
             textStyle,
-            { color: variant === "primary" ? colors.textInverse : colors.foreground, lineHeight: lineHeightValue },
+            variantTextStyles[variant],
+            { color: loading && variant !== "danger" ? "rgba(255,255,255,0.7)" : variantTextStyles[variant].color, lineHeight: lineHeightValue },
           ]}
         >
-          {loading ? (variant === "primary" ? "Saving…" : "Loading…") : title}
+          {loading ? (variant === "primary" ? "Saving…" : variant === "danger" ? "Deleting…" : "Loading…") : title}
         </Text>
       </Pressable>
     );

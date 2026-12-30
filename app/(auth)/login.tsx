@@ -23,7 +23,7 @@ import { colors, fontSize, fontWeight, spacing } from "@/theme/tokens";
 
 const { width: SCREEN_WIDTH } = Dimensions.get("window");
 const IS_TABLET = SCREEN_WIDTH > 768;
-const CARD_WIDTH = IS_TABLET ? 420 : "90%";
+const CARD_WIDTH = IS_TABLET ? 400 : "92%";
 
 export default function LoginScreen() {
   const router = useRouter();
@@ -127,12 +127,6 @@ export default function LoginScreen() {
             loading={loading}
           />
 
-          <View style={styles.divider}>
-            <View style={styles.dividerLine} />
-            <Text style={styles.dividerText}>Or continue with Google</Text>
-            <View style={styles.dividerLine} />
-          </View>
-
           <Text style={styles.footerNote}>
             We use your name and phone to match your salon bookings.
           </Text>
@@ -229,22 +223,6 @@ const styles = StyleSheet.create({
     fontSize: fontSize.caption,
     color: colors.errorText,
     textAlign: "center",
-  },
-  divider: {
-    flexDirection: "row",
-    alignItems: "center",
-    gap: spacing.md,
-    marginVertical: spacing.sm,
-  },
-  dividerLine: {
-    flex: 1,
-    height: 1,
-    backgroundColor: colors.borderSoft,
-  },
-  dividerText: {
-    fontSize: fontSize.caption,
-    color: colors.muted,
-    fontWeight: fontWeight.semibold,
   },
   footerNote: {
     fontSize: fontSize.caption,

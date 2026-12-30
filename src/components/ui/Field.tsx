@@ -1,5 +1,6 @@
 /**
  * Field — labelled input with inline error and required marker.
+ * Professional styling matching SalonDesk form controls.
  */
 
 import { forwardRef, useState } from "react";
@@ -21,15 +22,17 @@ interface FieldProps {
   style?: ViewStyle;
   textStyle?: TextStyle;
   editable?: boolean;
+  secureTextEntry?: boolean;
 }
 
 export const Field = forwardRef<TextInput, FieldProps>(
-  ({ label, required = false, error, value, onChangeText, placeholder, keyboardType, returnKeyType, onSubmitEditing, autoCapitalize, autoFocus, style, textStyle, editable = true }, ref) => {
+  ({ label, required = false, error, value, onChangeText, placeholder, keyboardType, returnKeyType, onSubmitEditing, autoCapitalize, autoFocus, style, textStyle, editable = true, secureTextEntry = false }, ref) => {
     const [focused, setFocused] = useState(false);
     const hasError = !!error && focused;
+    const borderColor = hasError ? colors.errorText : colors.border;
     return (
       <View style={[styles.wrapper, style]}>
-        <Text style={[styles.label, required && { color: colors.errorText }]}>
+        <Text style={[styles.label, required && { color: colors.primary }]}>
           {label}{required ? " *" : ""}
         </Text>
         <TextInput
@@ -40,13 +43,14 @@ export const Field = forwardRef<TextInput, FieldProps>(
           keyboardType={keyboardType}
           returnKeyType={returnKeyType}
           onSubmitEditing={onSubmitEditing}
+          autoCapitalize={autoCapitalize}
+          autoFocus={autoFocus}
           editable={editable}
-          style={[styles.input, textStyle]}
+          secureTextEntry={secureTextEntry}
+          style={[{ ...styles.input, borderColor }, textStyle]}
           underlineColorAndroid="transparent"
           onFocus={() => setFocused(true)}
           onBlur={() => setFocused(false)}
-          autoCapitalize={autoCapitalize}
-          autoFocus={autoFocus}
         />
         {hasError && error && <Text style={styles.error}>{error}</Text>}
       </View>
@@ -67,7 +71,6 @@ const styles = StyleSheet.create({
   input: {
     backgroundColor: colors.surfaceMuted,
     borderWidth: 1,
-    borderColor: colors.border,
     borderRadius: radius.control,
     paddingHorizontal: 12,
     paddingVertical: 10,

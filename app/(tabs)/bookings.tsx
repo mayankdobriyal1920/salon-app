@@ -1,12 +1,13 @@
 /**
  * Bookings — Current/Upcoming and History tabs.
+ * Professional UI matching SalonDesk design system.
  */
 
 import { useEffect, useState } from "react";
 import { View, Text, FlatList, ActivityIndicator, StyleSheet, Platform, TouchableOpacity } from "react-native";
 import { useAuth } from "@/store/authStore";
 import { publicApi } from "@/lib/api";
-import { StatusChip, EmptyState } from "@/components/ui";
+import { EmptyState, AppointmentCard } from "@/components/ui";
 import { colors, fontSize, fontWeight, spacing } from "@/theme/tokens";
 
 interface Appointment {
@@ -30,7 +31,6 @@ export default function BookingsScreen() {
   const { status } = useAuth();
   const [tab, setTab] = useState<"current" | "history">("current");
   const [data, setData] = useState<BookingsResponse>({ current: [], history: [] });
-  const [, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
@@ -39,14 +39,11 @@ export default function BookingsScreen() {
   }, [status]);
 
   async function load() {
-    setLoading(true);
     try {
       const res = await publicApi.get<BookingsResponse>("/appointments?scope=all");
       setData(res);
     } catch (err: any) {
       setError(err?.message || "Could not load bookings.");
-    } finally {
-      setLoading(false);
     }
   }
 
@@ -83,20 +80,7 @@ export default function BookingsScreen() {
         showsVerticalScrollIndicator={false}
         contentContainerStyle={styles.listContent}
         renderItem={({ item }) => (
-          <TouchableOpacity style={styles.card} onPress={() => {}}>
-            <View style={styles.cardLeft}>
-              <Text style={styles.salonName}>{item.salonName}</Text>
-              <Text style={styles.dateTime}>{item.date} · {item.startTime}</Text>
-              <Text style={styles.services}>{item.services.map((s) => s.name).join(", ")}</Text>
-              <View style={styles.amountRow}>
-                <Text style={styles.amountLabel}>₹{item.totalPrice.toLocaleString("en-IN")}</Text>
-                <StatusChip status={item.status} />
-              </View>
-            </View>
-            <View style={styles.cardRight}>
-              <Text style={styles.chevron}>›</Text>
-            </View>
-          </TouchableOpacity>
+          <AppointmentCard appointment={item} onPress={() => {}} />
         )}
         ListEmptyComponent={
           <EmptyState
@@ -158,51 +142,5 @@ const styles = StyleSheet.create({
     paddingHorizontal: spacing.lg,
     gap: spacing.md,
     paddingBottom: spacing.xxl,
-  },
-  card: {
-    backgroundColor: colors.surface,
-    borderWidth: 1,
-    borderColor: colors.border,
-    borderRadius: 12,
-    padding: spacing.md,
-    flexDirection: "row",
-    justifyContent: "space-between",
-    alignItems: "center",
-  },
-  cardLeft: {
-    flex: 1,
-    gap: spacing.xs,
-  },
-  salonName: {
-    fontSize: fontSize.lg,
-    fontWeight: fontWeight.bold,
-    color: colors.foreground,
-  },
-  dateTime: {
-    fontSize: fontSize.body,
-    color: colors.foreground,
-  },
-  services: {
-    fontSize: fontSize.caption,
-    color: colors.muted,
-    marginTop: spacing.xs,
-  },
-  amountRow: {
-    flexDirection: "row",
-    alignItems: "center",
-    gap: spacing.sm,
-    marginTop: spacing.sm,
-  },
-  amountLabel: {
-    fontSize: fontSize.body,
-    fontWeight: fontWeight.bold,
-    color: colors.foreground,
-  },
-  cardRight: {
-    alignItems: "center",
-  },
-  chevron: {
-    fontSize: fontSize.md,
-    color: colors.muted,
   },
 });
