@@ -21,7 +21,9 @@ export default function Login({
   preview = false,
 }) {
   const field = useRef(null);
-  const [email, setEmail] = useState(initialEmail);
+  const [email, setEmail] = useState(
+    sessionStorage.getItem("sd_pending_email") || initialEmail
+  );
   const [status, setStatus] = useState("idle"); // idle | sending | sent | failed
   const [apiError, setApiError] = useState("");
   const busy = status === "sending";
@@ -45,6 +47,7 @@ export default function Login({
       const res = await api.post("/auth/customer-login", { email: address });
       sessionStorage.setItem("sd_verification_token", res.verificationToken);
       sessionStorage.setItem("sd_pending_email", res.email);
+      sessionStorage.setItem("sd_verify_origin", "#login");
       setStatus("sent");
     } catch (err) {
       // Extract error message from API response

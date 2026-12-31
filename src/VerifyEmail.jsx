@@ -64,6 +64,7 @@ export default function VerifyEmail({
       });
       sessionStorage.removeItem("sd_verification_token");
       sessionStorage.removeItem("sd_pending_email");
+      sessionStorage.removeItem("sd_verify_origin");
       setToken(res.token);
       setUser(res.user);
       setState("done");
@@ -148,7 +149,7 @@ export default function VerifyEmail({
                   aria-label="Change email"
                 >
                   <Pencil size={16} aria-hidden="true" />
-                  Edit
+                  Edit email
                 </button>
               </div>
               <form onSubmit={submit}>

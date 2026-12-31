@@ -26,9 +26,10 @@ export default function Signup({
   initialValues,
   loginHref = "#login",
 }) {
-  const [values, update] = useState(
-    initialValues ?? { fullName: "", phone: "", email: "" },
-  );
+  const [values, update] = useState(() => ({
+    ...(initialValues ?? { fullName: "", phone: "", email: "" }),
+    email: sessionStorage.getItem("sd_pending_email") || initialValues?.email || "",
+  }));
   const [errors, setErrors] = useState({});
   const [apiError, setApiError] = useState("");
   const [status, setStatus] = useState("idle"); // idle | sending | sent | failed
@@ -64,6 +65,7 @@ export default function Signup({
       const res = await api.post("/auth/customer-register", data);
       sessionStorage.setItem("sd_verification_token", res.verificationToken);
       sessionStorage.setItem("sd_pending_email", res.email);
+      sessionStorage.setItem("sd_verify_origin", "#signup");
       setStatus("sent");
     } catch (err) {
       // Extract error message from API response

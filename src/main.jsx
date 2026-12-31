@@ -213,7 +213,13 @@ function App() {
   return (
     <VerifyEmail
       email={sessionStorage.getItem("sd_pending_email") || getUser()?.email || ""}
-      onChangeEmail={() => (window.location.hash = "#login")}
+      onChangeEmail={() => {
+        const origin = sessionStorage.getItem("sd_verify_origin") || "#login";
+        sessionStorage.removeItem("sd_verification_token");
+        sessionStorage.removeItem("sd_pending_email");
+        sessionStorage.removeItem("sd_verify_origin");
+        window.location.hash = origin;
+      }}
       preview={false}
     />
   );
