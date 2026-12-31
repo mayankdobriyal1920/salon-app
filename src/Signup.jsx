@@ -62,6 +62,8 @@ export default function Signup({
     setApiError("");
     try {
       const res = await api.post("/auth/customer-register", data);
+      sessionStorage.setItem("sd_verification_token", res.verificationToken);
+      sessionStorage.setItem("sd_pending_email", res.email);
       setStatus("sent");
     } catch (err) {
       // Extract error message from API response
@@ -97,7 +99,6 @@ export default function Signup({
                 onClick={() => {
                   setStatus("idle");
                   window.location.hash = "#verify";
-                  window.location.reload();
                 }}
               >
                 Continue to code verification

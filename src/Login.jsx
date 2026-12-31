@@ -42,7 +42,9 @@ export default function Login({
     setApiError("");
     try {
       // Request OTP from backend (customer login - no password required)
-      await api.post("/auth/customer-login", { email: address });
+      const res = await api.post("/auth/customer-login", { email: address });
+      sessionStorage.setItem("sd_verification_token", res.verificationToken);
+      sessionStorage.setItem("sd_pending_email", res.email);
       setStatus("sent");
     } catch (err) {
       // Extract error message from API response
@@ -84,7 +86,6 @@ export default function Login({
                 onClick={() => {
                   setStatus("idle");
                   window.location.hash = "#verify";
-                  window.location.reload();
                 }}
               >
                 Continue to code verification

@@ -212,7 +212,7 @@ function App() {
 
   return (
     <VerifyEmail
-      email={getUser()?.email || ""}
+      email={sessionStorage.getItem("sd_pending_email") || getUser()?.email || ""}
       onChangeEmail={() => (window.location.hash = "#login")}
       preview={false}
     />

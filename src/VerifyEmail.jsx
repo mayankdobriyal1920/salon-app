@@ -22,6 +22,9 @@ export default function VerifyEmail({
   preview = false,
 }) {
   const input = useRef(null);
+  const verificationToken =
+    sessionStorage.getItem("sd_verification_token") || "";
+  const pendingEmail = sessionStorage.getItem("sd_pending_email") || email;
   const [code, setCode] = useState("");
   const [state, setState] = useState("idle"); // idle | checking | resending | done | resent
   const [error, setError] = useState("");
@@ -55,13 +58,18 @@ export default function VerifyEmail({
     setState("checking");
     setError("");
     try {
-      const res = await api.post("/auth/verify-otp", { email, code });
+      const res = await api.post("/auth/verify-otp", {
+        verificationToken,
+        otp: code,
+      });
+      sessionStorage.removeItem("sd_verification_token");
+      sessionStorage.removeItem("sd_pending_email");
       setToken(res.token);
       setUser(res.user);
       setState("done");
-    } catch {
+    } catch (err) {
       setState("idle");
-      setError("Incorrect or expired code. Please try again.");
+      setError(err?.message || "Incorrect or expired code. Please try again.");
       input.current?.focus();
     }
   }
@@ -71,13 +79,14 @@ export default function VerifyEmail({
     setState("resending");
     setError("");
     try {
-      await api.post("/auth/login", { email });
+      await api.post("/auth/resend-otp", { verificationToken });
       enter("");
       setState("resent");
       setSeconds(30);
       setUntil(Date.now() + 30000);
       input.current?.focus();
-    } catch {
+    } catch (err) {
+      setError(err?.message || "Couldn’t resend the code. Please try again.");
       setError("Couldn’t resend the code. Please try again.");
       setState("idle");
     }
@@ -131,7 +140,7 @@ export default function VerifyEmail({
                   : "Enter the six-digit code we sent to"}
               </p>
               <div className="otp-address">
-                <strong>{email}</strong>
+                <strong>{pendingEmail}</strong>
                 <button
                   type="button"
                   disabled={busy}
