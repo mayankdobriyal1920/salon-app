@@ -44,7 +44,10 @@ export default function Login({
     setApiError("");
     try {
       // Request OTP from backend (customer login - no password required)
-      const res = await api.post("/auth/customer-login", { email: address });
+      const res = await api.post("/auth/customer-login", {
+        email: address,
+        role: "customer",
+      });
       sessionStorage.setItem("sd_verification_token", res.verificationToken);
       sessionStorage.setItem("sd_pending_email", res.email);
       sessionStorage.setItem("sd_verify_origin", "#login");

@@ -62,7 +62,10 @@ export default function Signup({
     setStatus("sending");
     setApiError("");
     try {
-      const res = await api.post("/auth/customer-register", data);
+      const res = await api.post("/auth/customer-register", {
+        ...data,
+        role: "customer",
+      });
       sessionStorage.setItem("sd_verification_token", res.verificationToken);
       sessionStorage.setItem("sd_pending_email", res.email);
       sessionStorage.setItem("sd_verify_origin", "#signup");

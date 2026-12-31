@@ -25,7 +25,13 @@ async function apiRequest(path, options = {}) {
 
   const data = await res.json().catch(() => ({}));
   if (!res.ok) {
-    throw new Error(data.message || `Request failed: ${res.status}`);
+    const message =
+      data.message ||
+      data.error?.message ||
+      (res.status === 502
+        ? "The server is temporarily unable to process this request. Please try again shortly."
+        : `Request failed: ${res.status}`);
+    throw new Error(message);
   }
   return data;
 }

@@ -61,6 +61,7 @@ export default function VerifyEmail({
       const res = await api.post("/auth/verify-otp", {
         verificationToken,
         otp: code,
+        role: "customer",
       });
       sessionStorage.removeItem("sd_verification_token");
       sessionStorage.removeItem("sd_pending_email");
@@ -80,7 +81,7 @@ export default function VerifyEmail({
     setState("resending");
     setError("");
     try {
-      await api.post("/auth/resend-otp", { verificationToken });
+      await api.post("/auth/resend-otp", { verificationToken, role: "customer" });
       enter("");
       setState("resent");
       setSeconds(30);
